@@ -1,0 +1,70 @@
+/* Security indicators – the look of the lights, the widget and the plugin page. */
+.lampki .lampki-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;flex:0 0 12px;vertical-align:-1px;background:#8c8f94}
+.lampki .lampki-red .lampki-dot,.lampki .lampki-red>.lampki-dot{background:#d63638;box-shadow:0 0 0 3px rgba(214,54,56,.18)}
+.lampki .lampki-yellow .lampki-dot,.lampki .lampki-yellow>.lampki-dot{background:#dba617;box-shadow:0 0 0 3px rgba(219,166,23,.2)}
+.lampki .lampki-green .lampki-dot,.lampki .lampki-green>.lampki-dot{background:#00a32a;box-shadow:0 0 0 3px rgba(0,163,42,.15)}
+.lampki .lampki-status{display:flex;align-items:center;margin:8px 0}
+.lampki .lampki-big{font-size:15px}
+.lampki .lampki-muted{color:#646970}
+.lampki .lampki-headline{display:flex;align-items:baseline;font-size:15px;line-height:1.5;margin:10px 0 4px;max-width:960px}
+.lampki .lampki-total{margin:0 0 8px}
+.lampki .lampki-groups{margin:6px 0 14px;max-width:960px}
+.lampki .lampki-group{display:flex;align-items:flex-start;gap:4px;background:#fff;border:1px solid #dcdcde;border-left:4px solid #dba617;padding:10px 12px;margin:0 0 8px}
+.lampki .lampki-group.lampki-red{border-left-color:#d63638}
+.lampki .lampki-group>.lampki-dot{margin-top:4px}
+.lampki .lampki-group-body{flex:1;min-width:0}
+.lampki .lampki-group-body p{margin:0 0 4px}
+.lampki .lampki-group-title{font-size:14px}
+.lampki .lampki-count{display:inline-block;min-width:22px;padding:0 6px;border-radius:10px;background:#f0f0f1;font-size:12px;text-align:center}
+.lampki .lampki-own{font-size:11px;color:#007017;border:1px solid currentColor;border-radius:10px;padding:0 6px;white-space:nowrap}
+.lampki .lampki-advice{font-style:italic}
+.lampki .lampki-group-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#kontrolki_widget .lampki .lampki-group{padding:6px 10px;margin-bottom:6px}
+#kontrolki_widget .lampki .lampki-headline{font-size:14px;margin-top:4px}
+.lampki .lampki-details{max-width:960px;margin-top:6px}
+.lampki .lampki-details>summary{cursor:pointer;font-weight:600;padding:8px 0}
+.lampki .lampki-card[hidden]{display:none}
+.lampki .lampki-filter{margin:4px 0 8px}
+.lampki .lampki-health{display:flex;align-items:baseline;padding:8px 10px;margin:8px 0;border-left:4px solid #dba617;background:#fcf9e8}
+.lampki .lampki-health.lampki-red{border-left-color:#d63638;background:#fcf0f1}
+.lampki .lampki-inline{display:inline-block;margin:0}
+.lampki .lampki-actions,.lampki .lampki-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lampki .lampki-health .lampki-inline{display:block;margin-top:6px}
+.lampki .lampki-actions{margin:12px 0}
+.lampki .lampki-card{background:#fff;border:1px solid #dcdcde;border-left:4px solid #dba617;padding:10px 14px;margin:10px 0;max-width:960px}
+.lampki .lampki-card.lampki-red{border-left-color:#d63638}
+.lampki .lampki-card-head{display:flex;align-items:center;gap:4px}
+.lampki .lampki-pick{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;margin:-6px 2px -6px -8px;cursor:pointer;flex:0 0 auto}
+.lampki .lampki-group>.lampki-pick{margin-top:-5px}
+.lampki .lampki-pick input{margin:0;width:18px;height:18px}
+.lampki .lampki-card.lampki-picked,.lampki .lampki-group.lampki-picked{outline:2px solid #2271b1;outline-offset:-1px}
+.lampki .lampki-bulk{box-sizing:border-box;position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:960px;margin:16px 0 0;padding:10px 14px;background:#fff;border:1px solid #2271b1;border-left-width:4px;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+.lampki .lampki-bulk[hidden]{display:none}
+.lampki .lampki-bulk-count{font-weight:600}
+.mx-content .lampki .lampki-pick input{accent-color:var(--mx-green,#00a32a)}
+.mx-content .lampki .lampki-card.lampki-picked,.mx-content .lampki .lampki-group.lampki-picked{outline-color:var(--mx-green,#00a32a);box-shadow:0 0 10px rgba(0,255,65,.25)}
+.mx-content #wpwrap .lampki .lampki-bulk{background:var(--mx-card2,#0a2615);border-color:var(--mx-green,#00ff41);color:var(--mx-text,#d8ffe0);box-shadow:0 -4px 18px rgba(0,0,0,.6),0 0 12px rgba(0,255,65,.25)}
+.lampki .lampki-tag{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+.lampki .lampki-rule{color:#50575e}
+.lampki .lampki-title{font-size:14px;font-weight:600;margin:6px 0 2px}
+.lampki .lampki-meta{margin:2px 0 6px;color:#50575e}
+.lampki details textarea{width:100%;font-family:Consolas,Monaco,monospace;font-size:12px;margin-top:6px}
+.lampki .lampki-hidden{position:absolute;left:-9999px;width:1px;height:1px}
+.lampki .lampki-help li{list-style:disc;margin-left:20px}
+.lampki .lampki-source{margin-left:auto;font-size:11px;color:#646970;background:#f0f0f1;border-radius:3px;padding:1px 6px}
+.lampki .lampki-checks{max-width:960px;margin-top:8px}
+.lampki .lampki-flag{display:inline-flex;align-items:center;white-space:nowrap}
+.lampki .lampki-health.lampki-info{border-left-color:#72aee6;background:#f0f6fc}
+.lampki .lampki-info .lampki-dot,.lampki .lampki-info>.lampki-dot{background:#72aee6}
+.lampki .lampki-sec-title{margin:14px 0 4px;font-size:13px}
+.lampki .lampki-sec{margin:0 0 10px;padding:0;list-style:none}
+.lampki .lampki-sec li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:0;padding:5px 0;border-bottom:1px solid #f0f0f1}
+.lampki .lampki-sec li:last-child{border-bottom:0}
+.lampki .lampki-sec-name{display:inline-flex;align-items:baseline}
+.lampki .lampki-sec-value{font-weight:600;white-space:nowrap}
+.lampki .lampki-red .lampki-sec-value{color:#b32d2e}
+.lampki .lampki-yellow .lampki-sec-value{color:#8a6100}
+.lampki .lampki-sec-hint{flex:1 1 100%;padding-left:20px;font-size:12px;color:#646970}
+.lampki .lampki-monitor-url{display:flex;gap:8px;align-items:center;max-width:960px}
+.lampki .lampki-monitor-url input{flex:1;min-width:0}
+.lampki .lampki-monitor-url .button{flex:none}

@@ -1,0 +1,3229 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Strona Dobra – Kontrolki bezpieczeństwa 1.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/strona-dobra-kontrolki-bezpieczenstwa\n"
+"POT-Creation-Date: 2026-12-23T19:11:16+00:00\n"
+"PO-Revision-Date: 2026-12-23 19:11+0000\n"
+"Last-Translator: stronadobra\n"
+"Language-Team: Polish\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Domain: strona-dobra-kontrolki-bezpieczenstwa\n"
+
+#. Plugin Name of the plugin
+#: kontrolki-bezpieczenstwa.php:3
+msgid "Strona Dobra – Kontrolki bezpieczeństwa"
+msgstr "Strona Dobra – Kontrolki bezpieczeństwa"
+
+#. Description of the plugin
+#: kontrolki-bezpieczenstwa.php:4
+msgid "Red and yellow lights when something important for security happens on the site: new administrator accounts, application passwords, auto-loaded files, suspicious code in the database, plus WP Activity Log events, Wordfence data and moje.cert.pl scan results (if available). Dashboard widget, details, copying and e-mails. English and Polish interface."
+msgstr "Czerwone i żółte lampki, gdy na stronie dzieje się coś ważnego dla bezpieczeństwa: nowe konta administratorów, hasła aplikacji, pliki ładowane automatycznie, podejrzany kod w bazie, a także zdarzenia z WP Activity Log, dane Wordfence i wyniki skanowania z moje.cert.pl (jeśli są). Widżet na kokpicie, szczegóły, kopiowanie i e-maile. Interfejs po polsku i angielsku."
+
+#: kontrolki-bezpieczenstwa.php:40 kontrolki-bezpieczenstwa.php:134 kontrolki-bezpieczenstwa.php:4344 kontrolki-bezpieczenstwa.php:4348
+msgid "Security indicators:"
+msgstr "Kontrolki bezpieczeństwa:"
+
+#. translators: %s: URL of the Plugins screen
+#: kontrolki-bezpieczenstwa.php:40
+#, php-format
+msgid "two copies of this plugin are active, so only the older one runs. On the <a href=\"%s\">Plugins</a> screen, deactivate the one without “Strona Dobra” in its name – the settings are shared and will stay."
+msgstr "włączone są dwie kopie tej wtyczki, więc działa tylko starsza. Na stronie <a href=\"%s\">Wtyczki</a> wyłącz tę bez „Strona Dobra” w nazwie – ustawienia są wspólne i zostaną."
+
+#: kontrolki-bezpieczenstwa.php:134
+msgid "this plugin does not support WordPress Multisite yet, so on this network it does nothing – no checks, e-mails or monitor address. In a network the accounts and the WP Activity Log are shared by all sites, and the administrator of one site could see data of the others. Deactivate the plugin."
+msgstr "ta wtyczka nie obsługuje jeszcze sieci witryn WordPress (Multisite), więc w tej sieci nic nie robi – żadnych sprawdzeń, maili ani adresu dla monitora. W sieci konta i dziennik WP Activity Log są wspólne dla wszystkich witryn, więc administrator jednej witryny mógłby zobaczyć dane innych. Wyłącz wtyczkę."
+
+#: kontrolki-bezpieczenstwa.php:446
+msgid "WP Activity Log is not installed, so only the database, application password and file checks are shown. With WP Activity Log the lights also show logins, new accounts and changes to plugins or settings."
+msgstr "WP Activity Log nie jest zainstalowany, więc widać tylko kontrolę bazy danych, haseł aplikacji i plików. Z WP Activity Log lampki pokażą też logowania, nowe konta i zmiany wtyczek czy ustawień."
+
+#. translators: %s: database table name
+#: kontrolki-bezpieczenstwa.php:452
+#, php-format
+msgid "Log table %s not found. WP Activity Log may have changed how it stores data, or it keeps logs in an external database."
+msgstr "Nie znaleziono tabeli logów %s. WP Activity Log mógł zmienić sposób zapisu albo zapisuje logi w zewnętrznej bazie."
+
+#. translators: %s: list of column names
+#: kontrolki-bezpieczenstwa.php:459
+#, php-format
+msgid "The log table is missing columns: %s. WP Activity Log changed how it stores data and the lights need an update."
+msgstr "W tabeli logów brakuje kolumn: %s. WP Activity Log zmienił sposób zapisu i lampki trzeba poprawić."
+
+#. translators: %1$s: previous version, %2$s: current version
+#: kontrolki-bezpieczenstwa.php:464
+#, php-format
+msgid "WP Activity Log changed its version from %1$s to %2$s. Check that the lights show fresh entries, and confirm below that everything works."
+msgstr "WP Activity Log zmienił wersję z %1$s na %2$s. Sprawdź, czy lampki pokazują świeże wpisy, i potwierdź poniżej, że wszystko działa."
+
+#: kontrolki-bezpieczenstwa.php:469
+msgid "There are no entries in the logs yet."
+msgstr "W logach nie ma jeszcze żadnych wpisów."
+
+#. translators: %s: time span, e.g. 3 days
+#: kontrolki-bezpieczenstwa.php:471
+#, php-format
+msgid "The last log entry appeared %s ago. On a quiet site this can be normal, but check that WP Activity Log still records events."
+msgstr "Ostatni wpis w logach pojawił się %s temu. Na spokojnej stronie to może być normalne, ale sprawdź, czy WP Activity Log nadal zapisuje zdarzenia."
+
+#: kontrolki-bezpieczenstwa.php:485
+msgid "The database check has not run, so the lights from it are missing. Open the plugin page or click “Check the database now”."
+msgstr "Kontrola bazy danych jeszcze się nie odbyła, więc brakuje lampek z niej. Otwórz stronę wtyczki albo kliknij „Sprawdź bazę teraz”."
+
+#. translators: %s: list of checks
+#: kontrolki-bezpieczenstwa.php:494
+#, php-format
+msgid "Part of the database check failed: %s. The plugin shows the results of the last successful check for it, so they may be out of date – details in the “Database check” section."
+msgstr "Część kontroli bazy danych się nie udała: %s. Wtyczka pokazuje dla niej wyniki z ostatniej udanej kontroli, więc mogą być nieaktualne – szczegóły w sekcji „Kontrola bazy danych”."
+
+#. translators: %s: list of checks
+#: kontrolki-bezpieczenstwa.php:497
+#, php-format
+msgid "Some database queries returned an error: %s. Details in the “Database check” section."
+msgstr "Część zapytań do bazy zwróciła błąd: %s. Szczegóły w sekcji „Kontrola bazy danych”."
+
+#. translators: %s: list of checks
+#: kontrolki-bezpieczenstwa.php:506
+#, php-format
+msgid "Not everything could be checked in one go (very many records): %s. The lights cover only the checked part – details in the “Database check” section."
+msgstr "Nie wszystko dało się sprawdzić za jednym razem (bardzo dużo rekordów): %s. Lampki obejmują tylko sprawdzoną część – szczegóły w sekcji „Kontrola bazy danych”."
+
+#. translators: %s: time span
+#: kontrolki-bezpieczenstwa.php:511
+#, php-format
+msgid "The database was last checked %s ago, so the lights may be out of date. Click “Check the database now”; if the time does not change, the check cannot finish – see the debug log or ask your hosting company."
+msgstr "Baza była ostatnio sprawdzana %s temu, więc lampki mogą być nieaktualne. Kliknij „Sprawdź bazę teraz”; jeśli czas się nie zmieni, sprawdzanie nie może się zakończyć – zajrzyj do dziennika błędów (debug.log) albo zapytaj firmę hostingową."
+
+#. translators: %s: time span, e.g. 5 hours
+#: kontrolki-bezpieczenstwa.php:513
+#, php-format
+msgid "The automatic check last ran %s ago. WP-Cron runs on site visits, so with little traffic the lights and e-mails may come late."
+msgstr "Automatyczne sprawdzanie ostatnio uruchomiło się %s temu. WP-Cron działa przy wizytach na stronie, więc przy małym ruchu lampki i maile mogą przychodzić z opóźnieniem."
+
+#. translators: %d: number of log entries
+#: kontrolki-bezpieczenstwa.php:575
+#, php-format
+msgid "successful logins (the newest %d were analyzed)"
+msgstr "udane logowania (przeanalizowano najnowsze %d)"
+
+#. translators: %s: database error message
+#: kontrolki-bezpieczenstwa.php:608
+#, php-format
+msgid "Error reading logs from the database: %s"
+msgstr "Błąd odczytu logów z bazy: %s"
+
+#. translators: %d: number of log entries
+#: kontrolki-bezpieczenstwa.php:611
+#, php-format
+msgid "failed logins (the newest %d were analyzed)"
+msgstr "nieudane logowania (przeanalizowano najnowsze %d)"
+
+#. translators: %s: list of what was analyzed only in part
+#: kontrolki-bezpieczenstwa.php:614
+#, php-format
+msgid "There were very many entries in the logs, so only part was analyzed: %s."
+msgstr "W logach było bardzo dużo wpisów, więc przeanalizowano tylko część: %s."
+
+#. translators: %d: number of log entries
+#: kontrolki-bezpieczenstwa.php:689
+#, php-format
+msgid "critical and high events (the newest %d are shown)"
+msgstr "zdarzenia krytyczne i o wysokiej wadze (pokazano najnowsze %d)"
+
+#: kontrolki-bezpieczenstwa.php:698
+msgid "Event of critical severity"
+msgstr "Zdarzenie o wadze krytycznej"
+
+#: kontrolki-bezpieczenstwa.php:698
+msgid "Event of high severity"
+msgstr "Zdarzenie o wadze wysokiej"
+
+#. translators: %1$d: all attempts, %2$d: on existing accounts, %3$d: on non-existent accounts
+#: kontrolki-bezpieczenstwa.php:806
+#, php-format
+msgid "Failed attempts from this IP: %1$d (on existing accounts: %2$d, on non-existent ones: %3$d)"
+msgstr "Nieudane próby z tego IP: %1$d (na istniejące konta: %2$d, na nieistniejące: %3$d)"
+
+#. translators: %1$s: first attempt time, %2$s: last attempt time
+#: kontrolki-bezpieczenstwa.php:807
+#, php-format
+msgid "Period of attempts: %1$s – %2$s"
+msgstr "Okres prób: %1$s – %2$s"
+
+#. translators: %s: list of user names
+#: kontrolki-bezpieczenstwa.php:810
+#, php-format
+msgid "Accounts someone tried to log in to: %s"
+msgstr "Konta, na które próbowano się zalogować: %s"
+
+#. translators: %1$s: time, %2$s: user, %3$d: log entry ID
+#: kontrolki-bezpieczenstwa.php:814
+#, php-format
+msgid "Successful login: %1$s as %2$s (entry ID %3$d)"
+msgstr "Udane logowanie: %1$s jako %2$s (ID wpisu %3$d)"
+
+#: kontrolki-bezpieczenstwa.php:819
+msgid "Successful login after a series of failed attempts from the same IP address"
+msgstr "Udane logowanie po serii nieudanych prób z tego samego adresu IP"
+
+#. translators: %1$d: number of failed attempts, %2$s: user
+#: kontrolki-bezpieczenstwa.php:820
+#, php-format
+msgid "%1$d failed attempt, then a successful login as %2$s"
+msgid_plural "%1$d failed attempts, then a successful login as %2$s"
+msgstr[0] "%1$d nieudana próba, a potem udane logowanie jako %2$s"
+msgstr[1] "%1$d nieudane próby, a potem udane logowanie jako %2$s"
+msgstr[2] "%1$d nieudanych prób, a potem udane logowanie jako %2$s"
+
+#: kontrolki-bezpieczenstwa.php:833
+msgid "Many failed logins to an existing account from one IP address"
+msgstr "Wiele nieudanych logowań na istniejące konto z jednego adresu IP"
+
+#. translators: %1$d: number of failed logins, %2$s: user names
+#: kontrolki-bezpieczenstwa.php:834
+#, php-format
+msgid "%1$d failed login to account: %2$s"
+msgid_plural "%1$d failed logins to account: %2$s"
+msgstr[0] "%1$d nieudane logowanie na konto: %2$s"
+msgstr[1] "%1$d nieudane logowania na konto: %2$s"
+msgstr[2] "%1$d nieudanych logowań na konto: %2$s"
+
+#. translators: %d: number of account and address pairs
+#: kontrolki-bezpieczenstwa.php:872
+#, php-format
+msgid "administrator logins from new addresses (the %d most recently used account and address pairs were checked)"
+msgstr "logowania administratorów z nowych adresów (sprawdzono %d ostatnio używanych par konto–adres)"
+
+#. translators: %s: browser and operating system, e.g. Chrome on Windows
+#: kontrolki-bezpieczenstwa.php:935
+#, php-format
+msgid "Browser and system: %s."
+msgstr "Przeglądarka i system: %s."
+
+#. translators: %s: browser and operating system
+#: kontrolki-bezpieczenstwa.php:937
+#, php-format
+msgid "Browser and system: %s – the same as in this account's usual logins."
+msgstr "Przeglądarka i system: %s – tak samo jak przy zwykłych logowaniach tego konta."
+
+#. translators: %1$s: browser and system of this login, %2$s: the usual browser and system
+#: kontrolki-bezpieczenstwa.php:938
+#, php-format
+msgid "Browser and system: %1$s – different than usual (usually: %2$s)."
+msgstr "Przeglądarka i system: %1$s – inaczej niż zwykle (zwykle: %2$s)."
+
+#. translators: %d: number of logins
+#: kontrolki-bezpieczenstwa.php:939
+#, php-format
+msgid "Successful logins from this address in recent days: %d."
+msgstr "Udanych logowań z tego adresu w ostatnich dniach: %d."
+
+#: kontrolki-bezpieczenstwa.php:940
+msgid "Who owns the address (e.g. a work network, a mobile operator): Wordfence → Tools → Whois."
+msgstr "Kto jest właścicielem adresu (np. sieć w pracy, operator komórkowy): Wordfence → Narzędzia → Whois."
+
+#: kontrolki-bezpieczenstwa.php:941
+msgid "If it was you (e.g. a new network, a phone, working somewhere else), mark it as reviewed – this address will not light up again."
+msgstr "Jeśli to ty (np. nowa sieć, telefon, praca gdzie indziej), oznacz jako sprawdzone – ten adres nie zapali się ponownie."
+
+#: kontrolki-bezpieczenstwa.php:946
+msgid "Administrator login from a new IP address"
+msgstr "Logowanie administratora z nowego adresu IP"
+
+#. translators: %1$s: user, %2$d: number of days
+#: kontrolki-bezpieczenstwa.php:947
+#, php-format
+msgid "%1$s logged in from an IP address that has not appeared in the logs for %2$d days"
+msgstr "%1$s zalogował(a) się z adresu IP, którego nie było w logach przez %2$d dni"
+
+#: kontrolki-bezpieczenstwa.php:963 kontrolki-bezpieczenstwa.php:975
+msgid "unknown browser"
+msgstr "nieznana przeglądarka"
+
+#: kontrolki-bezpieczenstwa.php:963 kontrolki-bezpieczenstwa.php:978
+msgid "a program or script, not a regular browser"
+msgstr "program lub skrypt, nie zwykła przeglądarka"
+
+#: kontrolki-bezpieczenstwa.php:963 kontrolki-bezpieczenstwa.php:980
+msgid "unrecognized browser"
+msgstr "nierozpoznana przeglądarka"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on iPhone"
+msgstr "na iPhonie"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on iPad"
+msgstr "na iPadzie"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on Android"
+msgstr "na Androidzie"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on Windows"
+msgstr "na Windows"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on Mac"
+msgstr "na Macu"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on Chromebook"
+msgstr "na Chromebooku"
+
+#: kontrolki-bezpieczenstwa.php:988
+msgid "on Linux"
+msgstr "na Linuksie"
+
+#: kontrolki-bezpieczenstwa.php:1019 kontrolki-bezpieczenstwa.php:1852
+msgid "long \\x.. sequence"
+msgstr "długi ciąg \\x.."
+
+#: kontrolki-bezpieczenstwa.php:1023
+msgid "<iframe (external)"
+msgstr "<iframe (zewnętrzny)"
+
+#: kontrolki-bezpieczenstwa.php:1025
+msgid "on…= attribute"
+msgstr "atrybut on…="
+
+#. translators: %1$s: user login, %2$d: user ID
+#: kontrolki-bezpieczenstwa.php:1565 kontrolki-bezpieczenstwa.php:1686 kontrolki-bezpieczenstwa.php:1768
+#, php-format
+msgid "Account: %1$s (ID %2$d)"
+msgstr "Konto: %1$s (ID %2$d)"
+
+#. translators: %s: e-mail address
+#: kontrolki-bezpieczenstwa.php:1566 kontrolki-bezpieczenstwa.php:1687 kontrolki-bezpieczenstwa.php:1769
+#, php-format
+msgid "E-mail: %s"
+msgstr "E-mail: %s"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:1567 kontrolki-bezpieczenstwa.php:1689 kontrolki-bezpieczenstwa.php:1770
+#, php-format
+msgid "Created: %s"
+msgstr "Utworzone: %s"
+
+#. translators: short date format, see https://www.php.net/manual/datetime.format.php
+#: kontrolki-bezpieczenstwa.php:1567 kontrolki-bezpieczenstwa.php:1689 kontrolki-bezpieczenstwa.php:1770 kontrolki-bezpieczenstwa.php:2135 kontrolki-bezpieczenstwa.php:2992
+msgid "no date"
+msgstr "brak daty"
+
+#. translators: %1$s: list of roles, %2$s: list of capabilities
+#: kontrolki-bezpieczenstwa.php:1569
+#, php-format
+msgid "Capabilities: %1$s + granted directly: %2$s"
+msgstr "Uprawnienia: %1$s + nadane bezpośrednio: %2$s"
+
+#. translators: %s: list of roles
+#: kontrolki-bezpieczenstwa.php:1570
+#, php-format
+msgid "Capabilities: %s"
+msgstr "Uprawnienia: %s"
+
+#: kontrolki-bezpieczenstwa.php:1577
+msgid "The account is in the database, but the user list in the dashboard does not show it. This is how accounts created by malicious code are hidden."
+msgstr "Konto jest w bazie, ale lista użytkowników w panelu go nie pokazuje. Tak ukrywa się konta zakładane przez złośliwy kod."
+
+#: kontrolki-bezpieczenstwa.php:1578
+msgid "Administrator account hidden in the dashboard"
+msgstr "Konto administratora ukryte w panelu"
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:1578 kontrolki-bezpieczenstwa.php:3611
+#, php-format
+msgid "Hidden administrator account: %s"
+msgstr "Ukryte konto administratora: %s"
+
+#: kontrolki-bezpieczenstwa.php:1582
+msgid "Administrative capabilities usually come from a role. Granting them directly to one account is rare and a common trace of a break-in."
+msgstr "Uprawnienia administracyjne zwykle wynikają z roli. Nadanie ich bezpośrednio jednemu kontu to rzadkość i częsty ślad włamania."
+
+#: kontrolki-bezpieczenstwa.php:1583
+msgid "Administrative capabilities granted directly"
+msgstr "Uprawnienia administracyjne nadane bezpośrednio"
+
+#. translators: %1$s: login and e-mail, %2$s: list of capabilities
+#: kontrolki-bezpieczenstwa.php:1583
+#, php-format
+msgid "Account %1$s can: %2$s – without an administrator role"
+msgstr "Konto %1$s może: %2$s – bez roli administratora"
+
+#. translators: %s: previous value
+#: kontrolki-bezpieczenstwa.php:1589
+#, php-format
+msgid "Before: %s"
+msgstr "Wcześniej: %s"
+
+#: kontrolki-bezpieczenstwa.php:1590
+msgid "Changing an administrator's e-mail is a common step when taking over an account."
+msgstr "Zmiana e-maila administratora to częsty krok przy przejmowaniu konta."
+
+#: kontrolki-bezpieczenstwa.php:1591
+msgid "Administrator account details changed"
+msgstr "Zmieniły się dane konta administratora"
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:1591 kontrolki-bezpieczenstwa.php:3740
+#, php-format
+msgid "Changed administrator account: %s"
+msgstr "Zmienione konto administratora: %s"
+
+#: kontrolki-bezpieczenstwa.php:1593
+msgid "The account was created recently. If it was not you, check it immediately."
+msgstr "Konto założono niedawno. Jeśli to nie ty, natychmiast je sprawdź."
+
+#: kontrolki-bezpieczenstwa.php:1594
+msgid "New administrator account"
+msgstr "Nowe konto administratora"
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:1594 kontrolki-bezpieczenstwa.php:3740
+#, php-format
+msgid "New administrator account: %s"
+msgstr "Nowe konto administratora: %s"
+
+#: kontrolki-bezpieczenstwa.php:1596
+msgid "The account existed before, but it has had administrator capabilities only since the time shown here. Giving an existing account the administrator role is a common step in a takeover. If it was you, mark it as reviewed."
+msgstr "Konto istniało już wcześniej, ale uprawnienia administratora ma dopiero od pokazanego tu czasu. Nadanie roli administratora istniejącemu kontu to częsty krok przy przejęciu strony. Jeśli to Ty, oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:1597
+msgid "Administrator capabilities given to an existing account"
+msgstr "Uprawnienia administratora nadane istniejącemu kontu"
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:1597
+#, php-format
+msgid "New administrator: %s"
+msgstr "Nowy administrator: %s"
+
+#: kontrolki-bezpieczenstwa.php:1599
+msgid "Confirm once that you know this account. The light will come on again if its e-mail or capabilities change."
+msgstr "Potwierdź raz, że znasz to konto. Lampka zapali się znowu, gdy zmieni się e-mail lub uprawnienia."
+
+#: kontrolki-bezpieczenstwa.php:1600
+msgid "Administrator account to confirm"
+msgstr "Konto administratora do potwierdzenia"
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:1600 kontrolki-bezpieczenstwa.php:3740
+#, php-format
+msgid "Administrator account: %s"
+msgstr "Konto administratora: %s"
+
+#: kontrolki-bezpieczenstwa.php:1605
+msgid "Administrator accounts (straight from the database, compared with the list in the dashboard)"
+msgstr "Konta administratorów (prosto z bazy, z porównaniem z listą w panelu)"
+
+#. translators: %d: number of accounts
+#: kontrolki-bezpieczenstwa.php:1607
+#, php-format
+msgid "found %d account"
+msgid_plural "found %d accounts"
+msgstr[0] "znaleziono %d konto"
+msgstr[1] "znaleziono %d konta"
+msgstr[2] "znaleziono %d kont"
+
+#. translators: %d: number of accounts; keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:1607
+#, php-format
+msgid ", only the first %d were checked"
+msgstr ", sprawdzono tylko pierwsze %d"
+
+#. translators: %1$s: user login, %2$d: user ID, %3$s: roles
+#: kontrolki-bezpieczenstwa.php:1686 kontrolki-bezpieczenstwa.php:1717 kontrolki-bezpieczenstwa.php:1768
+#, php-format
+msgid "Account: %1$s (ID %2$d, %3$s)"
+msgstr "Konto: %1$s (ID %2$d, %3$s)"
+
+#. translators: %s: application password name
+#: kontrolki-bezpieczenstwa.php:1688 kontrolki-bezpieczenstwa.php:1718
+#, php-format
+msgid "Password name: “%s”"
+msgstr "Nazwa hasła: „%s”"
+
+#. translators: %1$s: date and time, %2$s: IP address
+#: kontrolki-bezpieczenstwa.php:1691
+#, php-format
+msgid "Last used: %1$s from address %2$s"
+msgstr "Ostatnio użyte: %1$s z adresu %2$s"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:1691 kontrolki-bezpieczenstwa.php:1692 kontrolki-bezpieczenstwa.php:1719
+#, php-format
+msgid "Last used: %s"
+msgstr "Ostatnio użyte: %s"
+
+#: kontrolki-bezpieczenstwa.php:1692 kontrolki-bezpieczenstwa.php:1719
+msgid "never yet"
+msgstr "jeszcze nigdy"
+
+#: kontrolki-bezpieczenstwa.php:1695
+msgid "Warning: the “WordPress Mobile App” password or an account like “firstname.lastname27@…” was created by a script in the attack on customers of one Polish hosting company (December 2026)."
+msgstr "Uwaga: hasło „WordPress Mobile App” albo konto w rodzaju „imie.nazwisko27@…” tworzył skrypt w ataku na klientów jednego z polskich hostingów (grudzień 2026)."
+
+#: kontrolki-bezpieczenstwa.php:1697
+msgid "The light does not react to the application simply using the password – it comes on again only if this password is deleted and created again, or a new one appears."
+msgstr "Lampka nie reaguje na zwykłe używanie hasła przez aplikację – zapali się znowu tylko wtedy, gdy to hasło zostanie usunięte i utworzone na nowo albo pojawi się nowe."
+
+#. translators: %s: user login
+#: kontrolki-bezpieczenstwa.php:1698
+#, php-format
+msgid "An application password works independently of the regular password – changing that does not turn it off. You remove it in: Users → %s → “Application Passwords” at the bottom → Revoke."
+msgstr "Hasło aplikacji działa niezależnie od zwykłego hasła – jego zmiana go nie wyłącza. Usuwasz je w: Użytkownicy → %s → na dole „Hasła aplikacji” → Unieważnij."
+
+#: kontrolki-bezpieczenstwa.php:1699
+msgid "WP Activity Log records only passwords created manually in the profile; ones created by a script are visible only here."
+msgstr "WP Activity Log zapisuje tylko hasła tworzone ręcznie w profilu; utworzone skryptem widać tylko tu."
+
+#: kontrolki-bezpieczenstwa.php:1700
+msgid "Application password like in a known attack"
+msgstr "Hasło aplikacji jak w znanym ataku"
+
+#: kontrolki-bezpieczenstwa.php:1700
+msgid "New application password"
+msgstr "Nowe hasło aplikacji"
+
+#: kontrolki-bezpieczenstwa.php:1700
+msgid "Application password to confirm"
+msgstr "Hasło aplikacji do potwierdzenia"
+
+#. translators: %1$s: password name, %2$s: user login
+#: kontrolki-bezpieczenstwa.php:1701 kontrolki-bezpieczenstwa.php:3628
+#, php-format
+msgid "Application password “%1$s” of account %2$s"
+msgstr "Hasło aplikacji „%1$s” konta %2$s"
+
+#: kontrolki-bezpieczenstwa.php:1714
+msgid "Application password on an administrator account"
+msgstr "Hasło aplikacji na koncie administratora"
+
+#. translators: %1$s: password name, %2$s: user login
+#: kontrolki-bezpieczenstwa.php:1715 kontrolki-bezpieczenstwa.php:3624
+#, php-format
+msgid "Application password “%1$s” on administrator account %2$s"
+msgstr "Hasło aplikacji „%1$s” na koncie administratora %2$s"
+
+#: kontrolki-bezpieczenstwa.php:1720
+msgid "Whoever learns this password (e.g. from the computer with the application) has full control over the site through the REST API – without your main password and without two-factor login."
+msgstr "Kto pozna to hasło (np. z komputera z aplikacją), ma przez REST API pełną władzę nad stroną – bez Twojego głównego hasła i bez logowania dwuetapowego."
+
+#: kontrolki-bezpieczenstwa.php:1721
+msgid "How to change it: 1) Users → Add New: an account only for the application (e.g. “application”) with the Editor role. 2) In its profile, under “Application Passwords” at the bottom, create a password and enter it in the application together with this account's name. 3) Check that the application works (e.g. saves changes). 4) Here, on the administrator account, revoke the old password – this light will go off by itself."
+msgstr "Jak to zmienić: 1) Użytkownicy → Dodaj nowego: konto tylko dla aplikacji (np. „aplikacja”) z rolą Redaktor. 2) W jego profilu, na dole „Hasła aplikacji”, utwórz hasło i wpisz je w aplikacji razem z nazwą tego konta. 3) Sprawdź, czy aplikacja działa (np. zapisuje zmiany). 4) Tu, na koncie administratora, unieważnij stare hasło – ta lampka zgaśnie sama."
+
+#: kontrolki-bezpieczenstwa.php:1722
+msgid "A new password on the application account will turn on the red light “New application password” – that will be you, mark it as reviewed."
+msgstr "Nowe hasło na koncie aplikacji zapali czerwoną lampkę „Nowe hasło aplikacji” – to będziesz Ty, oznacz ją jako sprawdzoną."
+
+#: kontrolki-bezpieczenstwa.php:1723
+msgid "If the application does not work with the Editor role (e.g. because it changes site settings), keep the password here and mark this light as reviewed."
+msgstr "Jeśli aplikacja nie zadziała z rolą Redaktor (bo np. zmienia ustawienia strony), zostaw hasło tutaj i oznacz tę lampkę jako sprawdzoną."
+
+#: kontrolki-bezpieczenstwa.php:1732
+msgid "Application passwords (straight from the database – including those created by a script, which are not visible in the logs)"
+msgstr "Hasła aplikacji (prosto z bazy – także te utworzone skryptem, których nie widać w logach)"
+
+#. translators: %d: number found
+#: kontrolki-bezpieczenstwa.php:1734
+#, php-format
+msgid "found %d"
+msgstr "znaleziono %d"
+
+#. translators: %d: number on administrator accounts
+#: kontrolki-bezpieczenstwa.php:1734
+#, php-format
+msgid ", on administrator accounts: %d"
+msgstr ", na kontach administratora: %d"
+
+#. translators: keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:1734
+msgid ", only the first 1000 accounts with application passwords were checked"
+msgstr ", sprawdzono tylko pierwsze 1000 kont z hasłami aplikacji"
+
+#. translators: %d: number of application passwords
+#: kontrolki-bezpieczenstwa.php:1771
+#, php-format
+msgid "Application passwords: %d"
+msgstr "Hasła aplikacji: %d"
+
+#: kontrolki-bezpieczenstwa.php:1772
+msgid "Names like this (firstname.lastname + 2–3 digits + @ + a random domain) were used by accounts created in the attack on customers of one Polish hosting company (December 2026)."
+msgstr "Takie nazwy (imię.nazwisko + 2–3 cyfry + @ + losowa domena) miały konta zakładane w ataku na klientów jednego z polskich hostingów (grudzień 2026)."
+
+#: kontrolki-bezpieczenstwa.php:1773
+msgid "If this is a real user (e.g. someone who signed up through a form), mark it as reviewed."
+msgstr "Jeśli to prawdziwy użytkownik (np. ktoś zapisany przez formularz), oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:1775
+msgid "Account named like in a known attack"
+msgstr "Konto o nazwie jak w znanym ataku"
+
+#. translators: %s: user login
+#: kontrolki-bezpieczenstwa.php:1775
+#, php-format
+msgid "Account %s"
+msgstr "Konto %s"
+
+#: kontrolki-bezpieczenstwa.php:1785
+msgid "Accounts named like in a known attack (firstname.lastname27@…)"
+msgstr "Konta o nazwach jak w znanym ataku (imie.nazwisko27@…)"
+
+#. translators: %d: number of matching accounts
+#: kontrolki-bezpieczenstwa.php:1787
+#, php-format
+msgid "matching: %d"
+msgstr "pasujących: %d"
+
+#. translators: %d: number of accounts; keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:1787
+#, php-format
+msgid ", only the newest %d accounts were checked"
+msgstr ", sprawdzono tylko najnowsze %d kont"
+
+#: kontrolki-bezpieczenstwa.php:1815
+msgid "usually a caching plugin (e.g. WP Super Cache)"
+msgstr "zwykle wtyczka pamięci podręcznej (np. WP Super Cache)"
+
+#: kontrolki-bezpieczenstwa.php:1816
+msgid "usually Redis or another object cache"
+msgstr "zwykle Redis lub inna pamięć obiektów"
+
+#: kontrolki-bezpieczenstwa.php:1817
+msgid "rarely needed – replaces the database connection"
+msgstr "rzadko potrzebny – podmienia połączenie z bazą"
+
+#: kontrolki-bezpieczenstwa.php:1818
+msgid "custom database error page"
+msgstr "własna strona błędu bazy"
+
+#: kontrolki-bezpieczenstwa.php:1819
+msgid "custom installation – rarely needed after the site is installed"
+msgstr "własna instalacja – po zainstalowaniu strony rzadko potrzebna"
+
+#: kontrolki-bezpieczenstwa.php:1820
+msgid "custom maintenance mode page"
+msgstr "własna strona trybu konserwacji"
+
+#: kontrolki-bezpieczenstwa.php:1821
+msgid "custom PHP error page"
+msgstr "własna strona błędu PHP"
+
+#: kontrolki-bezpieczenstwa.php:1822
+msgid "custom fatal error handling"
+msgstr "własna obsługa błędów krytycznych"
+
+#: kontrolki-bezpieczenstwa.php:1823
+msgid "only in a network of sites (multisite)"
+msgstr "tylko w sieci witryn (multisite)"
+
+#: kontrolki-bezpieczenstwa.php:1845
+msgid "data from the address ($_GET/$_REQUEST)"
+msgstr "dane z adresu ($_GET/$_REQUEST)"
+
+#: kontrolki-bezpieczenstwa.php:1853
+msgid "runs server commands"
+msgstr "wykonuje polecenia serwera"
+
+#: kontrolki-bezpieczenstwa.php:1854
+msgid "creates accounts"
+msgstr "zakłada konta"
+
+#: kontrolki-bezpieczenstwa.php:1855
+msgid "creates application passwords"
+msgstr "tworzy hasła aplikacji"
+
+#. translators: %1$s: file path, %2$s: what the file usually is
+#: kontrolki-bezpieczenstwa.php:1924
+#, php-format
+msgid "File: wp-content/%1$s (%2$s)"
+msgstr "Plik: wp-content/%1$s (%2$s)"
+
+#. translators: %s: file path
+#: kontrolki-bezpieczenstwa.php:1924
+#, php-format
+msgid "File: wp-content/%s"
+msgstr "Plik: wp-content/%s"
+
+#. translators: %s: plugin name from the file header
+#: kontrolki-bezpieczenstwa.php:1925
+#, php-format
+msgid "Name in the header: %s"
+msgstr "Nazwa w nagłówku: %s"
+
+#: kontrolki-bezpieczenstwa.php:1925 kontrolki-bezpieczenstwa.php:2752 kontrolki-bezpieczenstwa.php:3043
+msgid "none"
+msgstr "brak"
+
+#. translators: %1$s: file size, %2$s: date and time
+#: kontrolki-bezpieczenstwa.php:1926
+#, php-format
+msgid "Size: %1$s, modified: %2$s"
+msgstr "Rozmiar: %1$s, zmieniony: %2$s"
+
+#: kontrolki-bezpieczenstwa.php:1929
+msgid "The file name starts with a dot, so it is hidden in many file managers – WordPress still runs it. This is rare and suspicious."
+msgstr "Nazwa pliku zaczyna się od kropki, więc w wielu menedżerach plików jest ukryty – WordPress i tak go uruchamia. To rzadkie i podejrzane."
+
+#: kontrolki-bezpieczenstwa.php:1932
+msgid "The plugin could not read this file, so it could not check its contents. WordPress itself may still be able to run it – ask your hosting company to check it."
+msgstr "Wtyczka nie mogła odczytać tego pliku, więc nie sprawdziła jego zawartości. WordPress może go mimo to uruchamiać – poproś firmę hostingową o sprawdzenie."
+
+#: kontrolki-bezpieczenstwa.php:1934
+msgid "The file is over 2 MB, so its contents were not analyzed – only whether it changes. A file this big in this place is unusual."
+msgstr "Plik ma ponad 2 MB, więc jego zawartość nie była analizowana – sprawdzane jest tylko, czy się zmienia. Tak duży plik w tym miejscu to coś nietypowego."
+
+#. translators: %s: plugin name
+#: kontrolki-bezpieczenstwa.php:1937
+#, php-format
+msgid "Looks like a file of the %s plugin (that plugin is active)."
+msgstr "Wygląda na plik wtyczki %s (ta wtyczka jest włączona)."
+
+#. translators: %s: plugin name
+#: kontrolki-bezpieczenstwa.php:1939
+#, php-format
+msgid "The file mentions the %s plugin, but that plugin is not active. Either it is a leftover after removing the plugin, or a file pretending to be it."
+msgstr "Plik wspomina wtyczkę %s, ale ta wtyczka nie jest włączona. To albo pozostałość po usuniętej wtyczce, albo plik, który się pod nią podszywa."
+
+#. translators: %s: list of code features found
+#: kontrolki-bezpieczenstwa.php:1942
+#, php-format
+msgid "The file contains code used by malware: %s. An honest plugin sometimes has it too, but in this place it is rare."
+msgstr "W pliku jest kod, którego używa złośliwe oprogramowanie: %s. Czasem ma go też uczciwa wtyczka, ale w tym miejscu to rzadkość."
+
+#: kontrolki-bezpieczenstwa.php:1944
+msgid "WordPress runs this file by itself, without activating it and without showing it in the plugin list. In the attack on customers of one Polish hosting company (December 2026) a malicious file briefly appeared in mu-plugins."
+msgstr "WordPress uruchamia ten plik sam, bez włączania i bez pokazywania na liście wtyczek. W ataku na klientów jednego z polskich hostingów (grudzień 2026) w mu-plugins pojawiał się na chwilę złośliwy plik."
+
+#: kontrolki-bezpieczenstwa.php:1948
+msgid "An auto-loaded file has changed"
+msgstr "Zmienił się plik ładowany automatycznie"
+
+#. translators: %s: plugin name
+#: kontrolki-bezpieczenstwa.php:1949
+#, php-format
+msgid "The file has changed since you confirmed it. %s renews it when its settings change or on an update – if you did that, mark it as reviewed."
+msgstr "Plik zmienił się od czasu, gdy go potwierdziłeś. %s odnawia go przy zmianie swoich ustawień lub aktualizacji – jeśli to robiłeś, oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:1949
+msgid "The file has changed since you confirmed it. If you did not update anything, this is serious."
+msgstr "Plik zmienił się od czasu, gdy go potwierdziłeś. Jeśli nic nie aktualizowałeś, to poważne."
+
+#: kontrolki-bezpieczenstwa.php:1952
+msgid "New auto-loaded file"
+msgstr "Nowy plik ładowany automatycznie"
+
+#: kontrolki-bezpieczenstwa.php:1953
+msgid "The file has an old modification date, but it was not there during the earlier checks – the date of a file is easy to fake."
+msgstr "Plik ma starą datę modyfikacji, ale nie było go podczas wcześniejszych kontroli – datę pliku łatwo podrobić."
+
+#: kontrolki-bezpieczenstwa.php:1954
+msgid "If you do not know where it came from, do not delete it right away – copy the details and pass them to a WordPress specialist or your hosting company."
+msgstr "Jeśli nie wiesz, skąd się wziął, nie usuwaj go od razu – skopiuj szczegóły i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#: kontrolki-bezpieczenstwa.php:1958
+msgid "Auto-loaded file to confirm"
+msgstr "Plik ładowany automatycznie do potwierdzenia"
+
+#: kontrolki-bezpieczenstwa.php:1959
+msgid "Confirm once that you know this file (hosting or a plugin often adds it). The light will come on again when the file changes."
+msgstr "Potwierdź raz, że znasz ten plik (często dodaje go hosting albo wtyczka). Lampka zapali się znowu, gdy plik się zmieni."
+
+#. translators: %s: file path
+#: kontrolki-bezpieczenstwa.php:1961 kontrolki-bezpieczenstwa.php:3653
+#, php-format
+msgid "File wp-content/%s"
+msgstr "Plik wp-content/%s"
+
+#. translators: %d: number of files
+#: kontrolki-bezpieczenstwa.php:1964
+#, php-format
+msgid "files: %d"
+msgstr "plików: %d"
+
+#. translators: %d: number of files; keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:1966
+#, php-format
+msgid ", could not be read: %d"
+msgstr ", nie dało się odczytać: %d"
+
+#: kontrolki-bezpieczenstwa.php:1968
+msgid "Auto-loaded files (wp-content/mu-plugins and drop-ins)"
+msgstr "Pliki ładowane automatycznie (wp-content/mu-plugins i drop-iny)"
+
+#: kontrolki-bezpieczenstwa.php:1995
+msgid "Role with administrative capabilities"
+msgstr "Rola z uprawnieniami administracyjnymi"
+
+#. translators: %1$s: role display name, %2$s: role slug, %3$s: list of capabilities
+#: kontrolki-bezpieczenstwa.php:1996
+#, php-format
+msgid "Role “%1$s” (%2$s) can: %3$s"
+msgstr "Rola „%1$s” (%2$s) może: %3$s"
+
+#: kontrolki-bezpieczenstwa.php:1997
+msgid "Plugins (e.g. a shop) sometimes grant such capabilities, but added to a regular role they can be a trace of a break-in. If you know them, mark them as reviewed."
+msgstr "Takie uprawnienia nadają czasem wtyczki (np. sklep), ale dopisane do zwykłej roli mogą być śladem włamania. Jeśli je znasz, oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:2003
+msgid "New users get administrator capabilities"
+msgstr "Nowi użytkownicy dostają uprawnienia administratora"
+
+#. translators: %s: role slug
+#: kontrolki-bezpieczenstwa.php:2003
+#, php-format
+msgid "Default role of new users: %s"
+msgstr "Domyślna rola nowych użytkowników: %s"
+
+#: kontrolki-bezpieczenstwa.php:2003
+msgid "Every new account (e.g. from registration) will get full capabilities. This is a classic way of taking over a site. Change it in Settings → General."
+msgstr "Każde nowe konto (np. z rejestracji) dostanie pełne uprawnienia. To klasyczny sposób przejęcia strony. Zmień w Ustawienia → Ogólne."
+
+#: kontrolki-bezpieczenstwa.php:2006
+msgid "New user registration is on"
+msgstr "Rejestracja nowych użytkowników jest włączona"
+
+#. translators: %s: role slug
+#: kontrolki-bezpieczenstwa.php:2006
+#, php-format
+msgid "Anyone can create an account (default role: %s)"
+msgstr "Każdy może założyć konto (domyślna rola: %s)"
+
+#: kontrolki-bezpieczenstwa.php:2006
+msgid "If registration is intentional (e.g. for course participants), mark it as reviewed. The light will come on again if someone turns it off and on."
+msgstr "Jeśli rejestracja jest celowa (np. dla uczestników kursu), oznacz jako sprawdzone. Lampka zapali się znowu, gdy ktoś ją wyłączy i włączy."
+
+#: kontrolki-bezpieczenstwa.php:2010
+msgid "Roles, default role and registration"
+msgstr "Role, domyślna rola i rejestracja"
+
+#. translators: %1$d: number of roles, %2$s: default role, %3$s: on or off
+#: kontrolki-bezpieczenstwa.php:2012
+#, php-format
+msgid "roles: %1$d, default: %2$s, registration: %3$s"
+msgstr "ról: %1$d, domyślna: %2$s, rejestracja: %3$s"
+
+#: kontrolki-bezpieczenstwa.php:2012
+msgctxt "registration"
+msgid "on"
+msgstr "włączona"
+
+#: kontrolki-bezpieczenstwa.php:2012
+msgctxt "registration"
+msgid "off"
+msgstr "wyłączona"
+
+#: kontrolki-bezpieczenstwa.php:2018
+msgid "WordPress address (siteurl)"
+msgstr "Adres WordPressa (siteurl)"
+
+#: kontrolki-bezpieczenstwa.php:2019
+msgid "Site address (home)"
+msgstr "Adres strony (home)"
+
+#: kontrolki-bezpieczenstwa.php:2020
+msgid "Site administrator e-mail"
+msgstr "E-mail administratora strony"
+
+#: kontrolki-bezpieczenstwa.php:2021
+msgid "Default role of new users"
+msgstr "Domyślna rola nowych użytkowników"
+
+#: kontrolki-bezpieczenstwa.php:2022
+msgid "User registration"
+msgstr "Rejestracja użytkowników"
+
+#: kontrolki-bezpieczenstwa.php:2023
+msgid "Theme (template)"
+msgstr "Motyw (template)"
+
+#: kontrolki-bezpieczenstwa.php:2024
+msgid "Theme (stylesheet)"
+msgstr "Motyw (stylesheet)"
+
+#: kontrolki-bezpieczenstwa.php:2025
+msgid "List of active plugins"
+msgstr "Lista aktywnych wtyczek"
+
+#. translators: %s: list of plugins
+#: kontrolki-bezpieczenstwa.php:2080
+#, php-format
+msgid "Activated: %s"
+msgstr "Włączone: %s"
+
+#. translators: %s: list of plugins
+#: kontrolki-bezpieczenstwa.php:2083
+#, php-format
+msgid "Deactivated: %s"
+msgstr "Wyłączone: %s"
+
+#. translators: %s: previous value
+#: kontrolki-bezpieczenstwa.php:2086
+#, php-format
+msgid "Was: %s"
+msgstr "Było: %s"
+
+#: kontrolki-bezpieczenstwa.php:2086 kontrolki-bezpieczenstwa.php:2087
+msgid "(empty)"
+msgstr "(puste)"
+
+#. translators: %s: current value
+#: kontrolki-bezpieczenstwa.php:2087
+#, php-format
+msgid "Is: %s"
+msgstr "Jest: %s"
+
+#: kontrolki-bezpieczenstwa.php:2090
+msgid "WP Activity Log recorded a change of this setting, but not to this value. Perhaps it was changed again in another way – check it."
+msgstr "WP Activity Log zapisał zmianę tego ustawienia, ale nie na tę wartość. Być może zmieniono je jeszcze raz w inny sposób – sprawdź."
+
+#: kontrolki-bezpieczenstwa.php:2091
+msgid "WP Activity Log did not record this change. It may have been made directly in the database: through SQL injection or a tool that bypasses WordPress (phpMyAdmin, a site migration, hosting)."
+msgstr "WP Activity Log nie zapisał tej zmiany. Mogła zostać zrobiona bezpośrednio w bazie: przez wstrzyknięcie SQL albo narzędzie omijające WordPressa (phpMyAdmin, migracja strony, hosting)."
+
+#: kontrolki-bezpieczenstwa.php:2092
+msgid "Important setting changed without a trace in the logs"
+msgstr "Zmiana ważnego ustawienia bez śladu w logach"
+
+#. translators: %s: name of the setting
+#: kontrolki-bezpieczenstwa.php:2092 kontrolki-bezpieczenstwa.php:3676
+#, php-format
+msgid "%s – changed in the database"
+msgstr "%s – zmiana w bazie"
+
+#: kontrolki-bezpieczenstwa.php:2096
+msgid "Important settings: site address, administrator e-mail, default role, registration, theme, active plugins"
+msgstr "Ważne ustawienia: adres strony, e-mail administratora, domyślna rola, rejestracja, motyw, aktywne wtyczki"
+
+#: kontrolki-bezpieczenstwa.php:2098
+msgid "compared with the stored baseline; a change that WP Activity Log recorded with exactly this value does not light up here"
+msgstr "porównanie z zapamiętanym wzorcem; zmiana, którą WP Activity Log zapisał dokładnie z tą wartością, nie zapala tu lampki"
+
+#. translators: %s: list of code features found
+#: kontrolki-bezpieczenstwa.php:2134 kontrolki-bezpieczenstwa.php:2179 kontrolki-bezpieczenstwa.php:2217
+#, php-format
+msgid "Found: %s"
+msgstr "Znalezione: %s"
+
+#. translators: %1$s: date and time, %2$s: user login
+#: kontrolki-bezpieczenstwa.php:2135
+#, php-format
+msgid "Last change: %1$s, author: %2$s"
+msgstr "Ostatnia zmiana: %1$s, autor: %2$s"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2135
+#, php-format
+msgid "Last change: %s"
+msgstr "Ostatnia zmiana: %s"
+
+#. translators: %s: URL
+#: kontrolki-bezpieczenstwa.php:2136 kontrolki-bezpieczenstwa.php:2181
+#, php-format
+msgid "Edit: %s"
+msgstr "Edycja: %s"
+
+#: kontrolki-bezpieczenstwa.php:2137 kontrolki-bezpieczenstwa.php:2182 kontrolki-bezpieczenstwa.php:2217
+msgid "Fragments:"
+msgstr "Fragmenty:"
+
+#: kontrolki-bezpieczenstwa.php:2142
+msgid "(no title)"
+msgstr "(bez tytułu)"
+
+#: kontrolki-bezpieczenstwa.php:2148
+msgid "Obfuscated code in content (typical for malware)"
+msgstr "Zaciemniony kod w treści (typowy dla złośliwego oprogramowania)"
+
+#: kontrolki-bezpieczenstwa.php:2148
+msgid "Script or embed in content"
+msgstr "Skrypt lub osadzenie w treści"
+
+#. translators: %1$s: post title, %2$s: post type, %3$s: post status, %4$d: post ID
+#: kontrolki-bezpieczenstwa.php:2149
+#, php-format
+msgid "Code in content: “%1$s” (%2$s, %3$s, ID %4$d)"
+msgstr "Kod w treści: „%1$s” (%2$s, %3$s, ID %4$d)"
+
+#. translators: %1$s: comment author, %2$s: IP address, %3$s: date and time
+#: kontrolki-bezpieczenstwa.php:2180
+#, php-format
+msgid "Author: %1$s, IP: %2$s, date: %3$s"
+msgstr "Autor: %1$s, IP: %2$s, data: %3$s"
+
+#: kontrolki-bezpieczenstwa.php:2187
+msgid "Code in an approved comment"
+msgstr "Kod w zatwierdzonym komentarzu"
+
+#. translators: %1$d: comment ID, %2$s: comment author
+#: kontrolki-bezpieczenstwa.php:2187
+#, php-format
+msgid "Comment #%1$d by “%2$s” contains code"
+msgstr "Komentarz #%1$d od „%2$s” zawiera kod"
+
+#: kontrolki-bezpieczenstwa.php:2221
+msgid "Code in options is saved by, among others, script-inserting plugins (e.g. Google Analytics) and HTML widgets. If it is your code, mark it as reviewed."
+msgstr "Kod w opcjach zapisują m.in. wtyczki do wstawiania skryptów (np. Google Analytics) i widżety HTML. Jeśli to twój kod, oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:2222
+msgid "Obfuscated code in settings (options)"
+msgstr "Zaciemniony kod w ustawieniach (opcjach)"
+
+#: kontrolki-bezpieczenstwa.php:2222
+msgid "Script in settings (options)"
+msgstr "Skrypt w ustawieniach (opcjach)"
+
+#. translators: %s: option name
+#: kontrolki-bezpieczenstwa.php:2222
+#, php-format
+msgid "Code in option “%s”"
+msgstr "Kod w opcji „%s”"
+
+#. translators: keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:2225
+msgid ", only the newest were checked (very many records)"
+msgstr ", sprawdzono tylko najnowsze (bardzo dużo rekordów)"
+
+#. translators: keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:2226
+msgid "Code in posts, pages and blocks"
+msgstr "Kod we wpisach, stronach i blokach"
+
+#. translators: %d: number of items
+#: kontrolki-bezpieczenstwa.php:2226 kontrolki-bezpieczenstwa.php:2227 kontrolki-bezpieczenstwa.php:2228
+#, php-format
+msgid "with code: %d"
+msgstr "z kodem: %d"
+
+#: kontrolki-bezpieczenstwa.php:2227
+msgid "Code in approved comments"
+msgstr "Kod w zatwierdzonych komentarzach"
+
+#: kontrolki-bezpieczenstwa.php:2228
+msgid "Code in settings (options)"
+msgstr "Kod w ustawieniach (opcjach)"
+
+#. translators: %s: list of tables
+#: kontrolki-bezpieczenstwa.php:2292
+#, php-format
+msgid "New: %s"
+msgstr "Nowe: %s"
+
+#. translators: %s: list of tables
+#: kontrolki-bezpieczenstwa.php:2295
+#, php-format
+msgid "Removed: %s"
+msgstr "Usunięte: %s"
+
+#: kontrolki-bezpieczenstwa.php:2298
+msgid "WP Activity Log recorded changes of tables, but not of all of these."
+msgstr "WP Activity Log zapisał zmiany tabel, ale nie wszystkich z tych."
+
+#: kontrolki-bezpieczenstwa.php:2300
+msgid "Tables are usually created by a new plugin. If you did not install anything and WP Activity Log did not record it, it is worth checking where they came from."
+msgstr "Tabele zakłada zwykle nowa wtyczka. Jeśli nic nie instalowałeś, a WP Activity Log tego nie zapisał, warto sprawdzić, skąd się wzięły."
+
+#: kontrolki-bezpieczenstwa.php:2301
+msgid "List of database tables changed without a trace in the logs"
+msgstr "Zmiana listy tabel w bazie bez śladu w logach"
+
+#. translators: %1$d: tables added, %2$d: tables removed
+#: kontrolki-bezpieczenstwa.php:2301
+#, php-format
+msgid "Tables in the database: +%1$d / -%2$d"
+msgstr "Tabele w bazie: +%1$d / -%2$d"
+
+#: kontrolki-bezpieczenstwa.php:2303
+msgid "List of database tables"
+msgstr "Lista tabel w bazie"
+
+#. translators: %d: number of tables
+#: kontrolki-bezpieczenstwa.php:2303
+#, php-format
+msgid "tables: %d"
+msgstr "tabel: %d"
+
+#: kontrolki-bezpieczenstwa.php:2310 kontrolki-bezpieczenstwa.php:2327
+msgid "Database account privileges"
+msgstr "Uprawnienia konta bazy danych"
+
+#: kontrolki-bezpieczenstwa.php:2310
+msgid "the server did not allow reading them (normal on some hosting)"
+msgstr "serwer nie pozwolił ich odczytać (to normalne na części hostingów)"
+
+#: kontrolki-bezpieczenstwa.php:2324
+msgid "It is safer when the WordPress account has privileges only to its own database – with SQL injection this limits the damage. Hosting or the server administrator can change it."
+msgstr "Bezpieczniej, gdy konto WordPressa ma uprawnienia tylko do własnej bazy – przy wstrzyknięciu SQL ogranicza to szkody. Zmienić to może hosting lub administrator serwera."
+
+#: kontrolki-bezpieczenstwa.php:2325
+msgid "The database account has wide privileges"
+msgstr "Konto bazy danych ma szerokie uprawnienia"
+
+#: kontrolki-bezpieczenstwa.php:2325
+msgid "The site's database account has privileges to the whole database server (*.*)"
+msgstr "Konto bazy danych strony ma uprawnienia do całego serwera bazy (*.*)"
+
+#: kontrolki-bezpieczenstwa.php:2327
+msgid "wide"
+msgstr "szerokie"
+
+#: kontrolki-bezpieczenstwa.php:2327
+msgid "only to its own database"
+msgstr "tylko do własnej bazy"
+
+#: kontrolki-bezpieczenstwa.php:2349
+msgid "Trigger in the database"
+msgstr "Wyzwalacz (trigger) w bazie danych"
+
+#. translators: %1$s: trigger name, %2$s: table, %3$s: BEFORE/AFTER, %4$s: INSERT/UPDATE/DELETE
+#: kontrolki-bezpieczenstwa.php:2350
+#, php-format
+msgid "Trigger “%1$s” on table %2$s (%3$s %4$s)"
+msgstr "Wyzwalacz „%1$s” na tabeli %2$s (%3$s %4$s)"
+
+#. translators: %s: SQL statement
+#: kontrolki-bezpieczenstwa.php:2352 kontrolki-bezpieczenstwa.php:2368
+#, php-format
+msgid "What it does: %s"
+msgstr "Co robi: %s"
+
+#. translators: %1$s: database user, %2$s: date
+#: kontrolki-bezpieczenstwa.php:2353
+#, php-format
+msgctxt "trigger"
+msgid "Created by: %1$s, date: %2$s"
+msgstr "Utworzony przez: %1$s, data: %2$s"
+
+#. translators: %s: database user
+#: kontrolki-bezpieczenstwa.php:2353
+#, php-format
+msgctxt "trigger"
+msgid "Created by: %s"
+msgstr "Utworzony przez: %s"
+
+#: kontrolki-bezpieczenstwa.php:2354
+msgid "WordPress and typical plugins do not use triggers. If you do not know where it came from, back up the database and remove it (DROP TRIGGER) – preferably together with your hosting company."
+msgstr "WordPress i typowe wtyczki nie używają wyzwalaczy. Jeśli nie wiesz, skąd jest, zrób kopię bazy i usuń go (DROP TRIGGER) – najlepiej razem z hostingiem."
+
+#: kontrolki-bezpieczenstwa.php:2366
+msgid "Scheduled job in the database (EVENT)"
+msgstr "Zaplanowane zadanie w bazie danych (EVENT)"
+
+#. translators: %1$s: event name, %2$s: status, %3$s: interval value, %4$s: interval unit
+#: kontrolki-bezpieczenstwa.php:2367
+#, php-format
+msgid "Database job “%1$s” (%2$s, every %3$s %4$s)"
+msgstr "Zadanie bazy „%1$s” (%2$s, co %3$s %4$s)"
+
+#. translators: %1$s: event name, %2$s: status
+#: kontrolki-bezpieczenstwa.php:2367
+#, php-format
+msgid "Database job “%1$s” (%2$s)"
+msgstr "Zadanie bazy „%1$s” (%2$s)"
+
+#. translators: %1$s: database user, %2$s: date
+#: kontrolki-bezpieczenstwa.php:2368
+#, php-format
+msgctxt "database job"
+msgid "Created by: %1$s, date: %2$s"
+msgstr "Utworzone przez: %1$s, data: %2$s"
+
+#. translators: %s: database user
+#: kontrolki-bezpieczenstwa.php:2368
+#, php-format
+msgctxt "database job"
+msgid "Created by: %s"
+msgstr "Utworzone przez: %s"
+
+#: kontrolki-bezpieczenstwa.php:2368
+msgid "WordPress does not use database jobs – WordPress jobs run through WP-Cron."
+msgstr "WordPress nie używa zadań bazy danych – zadania WordPressa działają przez WP-Cron."
+
+#: kontrolki-bezpieczenstwa.php:2379
+msgid "Procedure or function stored in the database"
+msgstr "Procedura lub funkcja zapisana w bazie danych"
+
+#. translators: %s: function name
+#: kontrolki-bezpieczenstwa.php:2380
+#, php-format
+msgid "Function “%s”"
+msgstr "Funkcja „%s”"
+
+#. translators: %s: procedure name
+#: kontrolki-bezpieczenstwa.php:2380
+#, php-format
+msgid "Procedure “%s”"
+msgstr "Procedura „%s”"
+
+#. translators: %s: SQL code
+#: kontrolki-bezpieczenstwa.php:2381
+#, php-format
+msgid "Body: %s"
+msgstr "Treść: %s"
+
+#. translators: %1$s: database user, %2$s: date
+#: kontrolki-bezpieczenstwa.php:2381
+#, php-format
+msgctxt "routine"
+msgid "Created by: %1$s, date: %2$s"
+msgstr "Utworzona przez: %1$s, data: %2$s"
+
+#. translators: %s: database user
+#: kontrolki-bezpieczenstwa.php:2381
+#, php-format
+msgctxt "routine"
+msgid "Created by: %s"
+msgstr "Utworzona przez: %s"
+
+#: kontrolki-bezpieczenstwa.php:2381
+msgid "WordPress does not need it. If it does not come from a plugin or hosting you know, it is worth checking where it came from."
+msgstr "WordPress jej nie potrzebuje. Jeśli nie pochodzi od znanej ci wtyczki lub hostingu, warto sprawdzić, skąd się wzięła."
+
+#: kontrolki-bezpieczenstwa.php:2387
+msgid "Triggers, jobs (EVENT) and routines in the database"
+msgstr "Wyzwalacze (triggery), zadania (EVENT) i procedury w bazie"
+
+#. translators: %1$d: triggers, %2$d: jobs, %3$d: routines
+#: kontrolki-bezpieczenstwa.php:2390
+#, php-format
+msgid "triggers: %1$d, jobs: %2$d, routines: %3$d"
+msgstr "wyzwalaczy: %1$d, zadań: %2$d, procedur: %3$d"
+
+#. translators: %1$d: triggers, %2$d: jobs, %3$d: routines
+#: kontrolki-bezpieczenstwa.php:2391
+#, php-format
+msgid "triggers: %1$d, jobs: %2$d, routines: %3$d (the server did not allow reading some of them)"
+msgstr "wyzwalaczy: %1$d, zadań: %2$d, procedur: %3$d (części serwer nie pozwolił odczytać)"
+
+#: kontrolki-bezpieczenstwa.php:2435
+msgid "Wordfence tables not found – check skipped"
+msgstr "nie znaleziono tabel Wordfence – sprawdzenie pominięte"
+
+#: kontrolki-bezpieczenstwa.php:2458
+msgid "no description"
+msgstr "bez opisu"
+
+#. translators: %1$s: block type, %2$d: number of blocks, %3$s: date
+#: kontrolki-bezpieczenstwa.php:2480
+#, php-format
+msgid "%1$s ×%2$d (since %3$s)"
+msgstr "%1$s ×%2$d (od %3$s)"
+
+#. translators: %1$s: date and time, %2$d: log entry ID
+#: kontrolki-bezpieczenstwa.php:2502
+#, php-format
+msgid "Last successful login: %1$s (WP Activity Log entry ID %2$d)"
+msgstr "Ostatnie udane logowanie: %1$s (ID wpisu w WP Activity Log %2$d)"
+
+#. translators: %s: list of blocks
+#: kontrolki-bezpieczenstwa.php:2503
+#, php-format
+msgid "Wordfence blocks for this IP: %s"
+msgstr "Blokady Wordfence dla tego IP: %s"
+
+#: kontrolki-bezpieczenstwa.php:2506
+msgid "The login was on the same day as the first block. Wordfence stores only the day of a block, so the login may also have come shortly before it."
+msgstr "Logowanie było tego samego dnia co pierwsza blokada. Wordfence zapisuje tylko dzień blokady, więc logowanie mogło też nastąpić chwilę przed nią."
+
+#: kontrolki-bezpieczenstwa.php:2508
+msgid "If it was you (e.g. Wordfence blocked you after a few wrong passwords), mark it as reviewed."
+msgstr "Jeśli to ty (np. Wordfence zablokował cię po kilku pomyłkach w haśle), oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:2514
+msgid "Successful login from an IP address that Wordfence blocked"
+msgstr "Udane logowanie z adresu IP, który Wordfence blokował"
+
+#. translators: %1$s: user, %2$s: IP address
+#: kontrolki-bezpieczenstwa.php:2515
+#, php-format
+msgid "Successful login as %1$s from address %2$s"
+msgstr "Udane logowanie jako %1$s z adresu %2$s"
+
+#: kontrolki-bezpieczenstwa.php:2546
+msgid "Problem found by the Wordfence scanner (critical)"
+msgstr "Problem znaleziony przez skaner Wordfence (krytyczny)"
+
+#: kontrolki-bezpieczenstwa.php:2546
+msgid "Problem found by the Wordfence scanner (high)"
+msgstr "Problem znaleziony przez skaner Wordfence (wysoki)"
+
+#. translators: %s: issue type
+#: kontrolki-bezpieczenstwa.php:2548
+#, php-format
+msgid "Type: %s"
+msgstr "Typ: %s"
+
+#: kontrolki-bezpieczenstwa.php:2548 kontrolki-bezpieczenstwa.php:4080
+msgid "Details and fix: Wordfence → Scan."
+msgstr "Szczegóły i naprawa: Wordfence → Skaner."
+
+#: kontrolki-bezpieczenstwa.php:2556
+msgid "Wordfence: scanner and logins from blocked IP addresses"
+msgstr "Wordfence: skaner i logowania z blokowanych adresów IP"
+
+#. translators: %1$s: number of issues or ?, %2$d: number of logins
+#: kontrolki-bezpieczenstwa.php:2558
+#, php-format
+msgid "open scanner issues: %1$s, logins from blocked IPs: %2$d"
+msgstr "otwarte problemy skanera: %1$s, logowania z blokowanych IP: %2$d"
+
+#. translators: keep the leading comma and space
+#: kontrolki-bezpieczenstwa.php:2558
+msgid ", only the most recent blocks were compared"
+msgstr ", porównano tylko najnowsze blokady"
+
+#. translators: placeholder in a line of PHP code; letters, digits and hyphens only
+#: kontrolki-bezpieczenstwa.php:2579 kontrolki-bezpieczenstwa.php:4280
+msgid "paste-token-here"
+msgstr "tu-wklej-token"
+
+#: kontrolki-bezpieczenstwa.php:2633
+msgid "time limit for this fetch exceeded"
+msgstr "przekroczono limit czasu tego pobierania"
+
+#. translators: %s: connection error message
+#: kontrolki-bezpieczenstwa.php:2661
+#, php-format
+msgid "Could not connect to moje.cert.pl (%s). The plugin will try again later."
+msgstr "Nie udało się połączyć z moje.cert.pl (%s). Spróbuję ponownie za jakiś czas."
+
+#: kontrolki-bezpieczenstwa.php:2661
+msgid "Could not connect to moje.cert.pl. The plugin will try again later."
+msgstr "Nie udało się połączyć z moje.cert.pl. Spróbuję ponownie za jakiś czas."
+
+#. translators: %d: HTTP status code
+#: kontrolki-bezpieczenstwa.php:2664
+#, php-format
+msgid "moje.cert.pl did not accept the token (code %d). The token may have expired or been deleted – create a new one in moje.cert.pl → Your API tokens and replace it in the wp-config.php file."
+msgstr "moje.cert.pl nie przyjął tokenu (kod %d). Token mógł wygasnąć albo zostać usunięty – utwórz nowy w moje.cert.pl → Twoje tokeny API i podmień go w pliku wp-config.php."
+
+#. translators: %s: what was requested, e.g. domain stronadobra.pl
+#: kontrolki-bezpieczenstwa.php:2667
+#, php-format
+msgid "moje.cert.pl does not know: %s. Check the domain and the organization ID in the settings."
+msgstr "moje.cert.pl nie zna: %s. Sprawdź domenę i identyfikator organizacji w ustawieniach."
+
+#. translators: %1$d: HTTP status code, %2$s: details from the server (may be empty)
+#: kontrolki-bezpieczenstwa.php:2670
+#, php-format
+msgid "moje.cert.pl responded with code %1$d.%2$s The plugin will try again later."
+msgstr "moje.cert.pl odpowiedział kodem %1$d.%2$s Spróbuję ponownie za jakiś czas."
+
+#: kontrolki-bezpieczenstwa.php:2703
+msgid "There is no API token. Create it in moje.cert.pl → Your API tokens and add it to the wp-config.php file (instructions in the plugin settings)."
+msgstr "Nie ma tokenu API. Utwórz go w moje.cert.pl → Twoje tokeny API i dopisz w pliku wp-config.php (instrukcja w ustawieniach Kontrolek)."
+
+#: kontrolki-bezpieczenstwa.php:2706
+msgid "The domain name cannot be read. Enter it in the settings, e.g. mysite.com."
+msgstr "Nie da się odczytać nazwy domeny. Wpisz ją w ustawieniach, np. mojastrona.pl."
+
+#: kontrolki-bezpieczenstwa.php:2715
+msgid "list of organizations"
+msgstr "lista organizacji"
+
+#. translators: %1$s: domain, %2$s: list of organization IDs
+#: kontrolki-bezpieczenstwa.php:2731
+#, php-format
+msgid "Several organizations belong to the moje.cert.pl account. Enter in the settings the ID of the one %1$s belongs to: %2$s."
+msgstr "Do konta w moje.cert.pl należy kilka organizacji. Wpisz w ustawieniach identyfikator tej, do której należy %1$s: %2$s."
+
+#. translators: %s: domain
+#: kontrolki-bezpieczenstwa.php:2732
+#, php-format
+msgid "There is no organization with the domain %s in the moje.cert.pl account. Add the domain in moje.cert.pl or correct it in the settings."
+msgstr "Na koncie w moje.cert.pl nie ma organizacji z domeną %s. Dodaj domenę w moje.cert.pl albo popraw ją w ustawieniach."
+
+#. translators: %1$s: domain, %2$s: organization ID
+#: kontrolki-bezpieczenstwa.php:2745
+#, php-format
+msgid "domain %1$s in organization %2$s"
+msgstr "domena %1$s w organizacji %2$s"
+
+#. translators: %1$s, %2$s, %3$s: lists of field names; do not translate "domain" and "last_scan"
+#: kontrolki-bezpieczenstwa.php:2754
+#, php-format
+msgid "response: %1$s · domain: %2$s · last_scan: %3$s"
+msgstr "odpowiedź: %1$s · domain: %2$s · last_scan: %3$s"
+
+#. translators: %s: domain
+#: kontrolki-bezpieczenstwa.php:2775
+#, php-format
+msgid "scan results of domain %s"
+msgstr "wyniki skanowania domeny %s"
+
+#: kontrolki-bezpieczenstwa.php:2779
+msgid "moje.cert.pl returned an unexpected response (without a list of results). The plugin will try again later."
+msgstr "moje.cert.pl zwrócił nieoczekiwaną odpowiedź (bez listy wyników). Wtyczka spróbuje ponownie później."
+
+#. translators: %s: severity level from moje.cert.pl
+#: kontrolki-bezpieczenstwa.php:2798
+#, php-format
+msgid "Unknown severity in moje.cert.pl: “%s” – shown as medium."
+msgstr "Nieznana waga w moje.cert.pl: „%s” – pokazano jako średnią."
+
+#: kontrolki-bezpieczenstwa.php:2848
+msgid "The connection with CERT Polska is on, but there is no API token in the wp-config.php file. Create it in moje.cert.pl → Your API tokens and add it to the wp-config.php file (instructions in the plugin settings)."
+msgstr "Połączenie z CERT Polska jest włączone, ale w pliku wp-config.php nie ma tokenu API. Utwórz go w moje.cert.pl → Twoje tokeny API i dopisz w pliku wp-config.php (instrukcja w ustawieniach Kontrolek)."
+
+#. translators: %1$s: error description, %2$s: time span
+#: kontrolki-bezpieczenstwa.php:2856
+#, php-format
+msgid "Could not fetch data from CERT Polska: %1$s Last successful fetch: %2$s ago."
+msgstr "Nie udało się pobrać danych z CERT Polska: %1$s Ostatnie udane pobranie: %2$s temu."
+
+#. translators: %s: error description
+#: kontrolki-bezpieczenstwa.php:2856
+#, php-format
+msgid "Could not fetch data from CERT Polska: %s"
+msgstr "Nie udało się pobrać danych z CERT Polska: %s"
+
+#. translators: %s: domain
+#: kontrolki-bezpieczenstwa.php:2859
+#, php-format
+msgid "Scanning of the domain %s in moje.cert.pl is off, so there will be no new results. It can be turned on in moje.cert.pl."
+msgstr "Skanowanie domeny %s w moje.cert.pl jest wyłączone, więc nie będzie nowych wyników. Można je włączyć w moje.cert.pl."
+
+#: kontrolki-bezpieczenstwa.php:2869
+msgid "CERT Polska: results of scanning from the outside and password leaks"
+msgstr "CERT Polska: wyniki skanowania z zewnątrz i wycieki haseł"
+
+#: kontrolki-bezpieczenstwa.php:2872
+msgid "no data fetched from moje.cert.pl yet"
+msgstr "jeszcze nie pobrano danych z moje.cert.pl"
+
+#. translators: %s: description
+#: kontrolki-bezpieczenstwa.php:2887
+#, php-format
+msgid "Description from moje.cert.pl: %s"
+msgstr "Opis z moje.cert.pl: %s"
+
+#. translators: %s: scanned address
+#: kontrolki-bezpieczenstwa.php:2888
+#, php-format
+msgid "Address: %s"
+msgstr "Adres: %s"
+
+#. translators: %s: additional information
+#: kontrolki-bezpieczenstwa.php:2889
+#, php-format
+msgid "Details: %s"
+msgstr "Szczegóły: %s"
+
+#. translators: %s: report type
+#: kontrolki-bezpieczenstwa.php:2890
+#, php-format
+msgid "Report type: %s"
+msgstr "Rodzaj zgłoszenia: %s"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2891
+#, php-format
+msgid "CERT confirmed it again: %s"
+msgstr "CERT potwierdził to ponownie: %s"
+
+#: kontrolki-bezpieczenstwa.php:2892
+msgid "CERT is checking it again right now."
+msgstr "CERT właśnie sprawdza to jeszcze raz."
+
+#. translators: %s: domain
+#: kontrolki-bezpieczenstwa.php:2893
+#, php-format
+msgid "How to fix it and how to ask for a recheck: moje.cert.pl → scan results of domain %s."
+msgstr "Jak naprawić i jak poprosić o ponowne sprawdzenie: moje.cert.pl → wyniki skanowania domeny %s."
+
+#: kontrolki-bezpieczenstwa.php:2894
+msgid "The light will go off by itself when CERT stops reporting it. If the report does not concern your site, mark it as reviewed here or as ignored in moje.cert.pl."
+msgstr "Lampka zgaśnie sama, gdy CERT przestanie to zgłaszać. Jeśli zgłoszenie nie dotyczy twojej strony, oznacz je jako sprawdzone tutaj albo jako ignorowane w moje.cert.pl."
+
+#: kontrolki-bezpieczenstwa.php:2902
+msgid "CERT Polska: vulnerability found by scanning from the outside (high)"
+msgstr "CERT Polska: podatność znaleziona przy skanowaniu z zewnątrz (wysoka)"
+
+#: kontrolki-bezpieczenstwa.php:2902
+msgid "CERT Polska: vulnerability found by scanning from the outside (medium)"
+msgstr "CERT Polska: podatność znaleziona przy skanowaniu z zewnątrz (średnia)"
+
+#. translators: %s: report ID
+#: kontrolki-bezpieczenstwa.php:2903
+#, php-format
+msgid "report %s"
+msgstr "zgłoszenie %s"
+
+#: kontrolki-bezpieczenstwa.php:2918
+msgid "CERT Polska: e-mail addresses from your domain in password leaks"
+msgstr "CERT Polska: adresy e-mail z twojej domeny w wyciekach haseł"
+
+#. translators: %1$s: domain, %2$d: number of leaks, %3$s: date
+#: kontrolki-bezpieczenstwa.php:2919
+#, php-format
+msgid "Password leaks with addresses in the domain %1$s: %2$d (the newest from %3$s)"
+msgstr "Wycieki haseł z adresami w domenie %1$s: %2$d (najnowszy z %3$s)"
+
+#. translators: %1$s: domain, %2$d: number of leaks
+#: kontrolki-bezpieczenstwa.php:2919
+#, php-format
+msgid "Password leaks with addresses in the domain %1$s: %2$d"
+msgstr "Wycieki haseł z adresami w domenie %1$s: %2$d"
+
+#. translators: %s: domain
+#: kontrolki-bezpieczenstwa.php:2921
+#, php-format
+msgid "CERT Polska found logins and passwords for e-mail addresses in the domain %s in leaks from other services. It does not mean that someone broke into this site."
+msgstr "CERT Polska znalazł w wyciekach z innych serwisów loginy i hasła do adresów e-mail w domenie %s. Nie znaczy to, że ktoś włamał się na tę stronę."
+
+#: kontrolki-bezpieczenstwa.php:2922
+msgid "The list of addresses is in moje.cert.pl → Leaks. The plugin deliberately does not fetch addresses or passwords – only their number and date."
+msgstr "Lista adresów jest w moje.cert.pl → Wycieki. Kontrolki celowo nie pobierają adresów ani haseł – tylko ich liczbę i datę."
+
+#: kontrolki-bezpieczenstwa.php:2923
+msgid "What to do: the people on this list should change their password – on this site, in their e-mail and everywhere they used the same one."
+msgstr "Co zrobić: osoby z tej listy powinny zmienić hasło – na tej stronie, w poczcie i wszędzie, gdzie używały tego samego."
+
+#: kontrolki-bezpieczenstwa.php:2924
+msgid "After it is marked as reviewed, the light comes on again only with a new leak."
+msgstr "Po oznaczeniu jako sprawdzone lampka zapali się znowu dopiero przy nowym wycieku."
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2933
+#, php-format
+msgid "last scan: %s"
+msgstr "ostatnie skanowanie: %s"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2933
+#, php-format
+msgid "scan in progress since %s"
+msgstr "skanowanie w toku od %s"
+
+#: kontrolki-bezpieczenstwa.php:2933
+msgid "the domain has not been scanned yet"
+msgstr "domena nie była jeszcze skanowana"
+
+#. translators: %d: number of low-severity reports
+#: kontrolki-bezpieczenstwa.php:2934
+#, php-format
+msgid "low (for information only): %d"
+msgstr "niskie (tylko do wiadomości): %d"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2935
+#, php-format
+msgid "fetched: %s"
+msgstr "pobrano: %s"
+
+#: kontrolki-bezpieczenstwa.php:2937
+msgid "not all results were fetched"
+msgstr "nie pobrano wszystkich wyników"
+
+#: kontrolki-bezpieczenstwa.php:2964
+msgid "CERT did not provide the scan date."
+msgstr "CERT nie podał daty skanowania."
+
+#. translators: %1$s: date and time, %2$s: time span
+#: kontrolki-bezpieczenstwa.php:2966
+#, php-format
+msgid "%1$s (%2$s ago)"
+msgstr "%1$s (%2$s temu)"
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2968
+#, php-format
+msgid "Last scan finished: %s."
+msgstr "Ostatnie skanowanie zakończone: %s."
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2970
+#, php-format
+msgid "Last scan started: %s."
+msgstr "Ostatnie skanowanie rozpoczęte: %s."
+
+#. translators: %s: date and time
+#: kontrolki-bezpieczenstwa.php:2970
+#, php-format
+msgid "CERT did not provide the scan date – the newest report is from %s."
+msgstr "CERT nie podał daty skanowania – najnowsze zgłoszenie jest z %s."
+
+#: kontrolki-bezpieczenstwa.php:2984 kontrolki-bezpieczenstwa.php:2985 kontrolki-bezpieczenstwa.php:3006
+msgid "CERT Polska scan"
+msgstr "Skan CERT Polska"
+
+#: kontrolki-bezpieczenstwa.php:2984
+msgid "fetch error"
+msgstr "błąd pobierania"
+
+#: kontrolki-bezpieczenstwa.php:2985
+msgid "no data"
+msgstr "brak danych"
+
+#: kontrolki-bezpieczenstwa.php:2985
+msgid "Data from moje.cert.pl will be fetched within an hour or after clicking “Fetch now” on the plugin page."
+msgstr "Dane z moje.cert.pl pobiorą się w ciągu godziny albo po kliknięciu „Pobierz teraz” na stronie Kontrolek."
+
+#. translators: %1$s: date, %2$s: time span
+#: kontrolki-bezpieczenstwa.php:2992
+#, php-format
+msgid "%1$s · %2$s ago"
+msgstr "%1$s · %2$s temu"
+
+#. translators: short date format, see https://www.php.net/manual/datetime.format.php
+#: kontrolki-bezpieczenstwa.php:2992
+msgid "M j, Y"
+msgstr "j.m.Y"
+
+#. translators: %1$d, %2$d, %3$d: number of high, medium and low reports
+#: kontrolki-bezpieczenstwa.php:2997
+#, php-format
+msgid "Open reports: high %1$d, medium %2$d, low %3$d."
+msgstr "Otwarte zgłoszenia: wysokie %1$d, średnie %2$d, niskie %3$d."
+
+#. translators: %d: number of leaks
+#: kontrolki-bezpieczenstwa.php:2999
+#, php-format
+msgid "Password leaks with addresses in the domain: %d."
+msgstr "Wycieki haseł z adresami w domenie: %d."
+
+#. translators: %s: error description
+#: kontrolki-bezpieczenstwa.php:3002
+#, php-format
+msgid "The last fetch failed: %s"
+msgstr "Ostatnie pobranie się nie udało: %s"
+
+#: kontrolki-bezpieczenstwa.php:3004
+msgid "Details on the plugin page and in moje.cert.pl."
+msgstr "Szczegóły na stronie Kontrolek i w moje.cert.pl."
+
+#: kontrolki-bezpieczenstwa.php:3018
+msgid "Fetch now from moje.cert.pl"
+msgstr "Pobierz teraz z moje.cert.pl"
+
+#. translators: %1$s: date and time, %2$s: time span
+#: kontrolki-bezpieczenstwa.php:3019
+#, php-format
+msgid "Last fetch: %1$s (%2$s ago). Automatically every 6 hours."
+msgstr "Ostatnie pobranie: %1$s (%2$s temu). Automatycznie co 6 godzin."
+
+#: kontrolki-bezpieczenstwa.php:3019
+msgid "No data fetched yet."
+msgstr "Danych jeszcze nie pobrano."
+
+#: kontrolki-bezpieczenstwa.php:3021 kontrolki-bezpieczenstwa.php:4141
+msgid "Note:"
+msgstr "Uwaga:"
+
+#. translators: %1$s: date and time, %2$s: error description
+#: kontrolki-bezpieczenstwa.php:3021
+#, php-format
+msgid "Last attempt (%1$s): %2$s"
+msgstr "Ostatnia próba (%1$s): %2$s"
+
+#. translators: %s: organization name; keep the leading space and dot
+#: kontrolki-bezpieczenstwa.php:3036
+#, php-format
+msgid " · organization: %s"
+msgstr " · organizacja: %s"
+
+#. translators: %1$s: domain in bold, %2$s: organization part (may be empty)
+#: kontrolki-bezpieczenstwa.php:3037
+#, php-format
+msgid "Domain %1$s%2$s."
+msgstr "Domena %1$s%2$s."
+
+#. translators: %d: number of reports; keep the leading space and dot
+#: kontrolki-bezpieczenstwa.php:3038
+#, php-format
+msgid " · marked as ignored in moje.cert.pl: %d"
+msgstr " · oznaczone w moje.cert.pl jako ignorowane: %d"
+
+#. translators: keep the leading space and dot
+#: kontrolki-bezpieczenstwa.php:3038
+msgid " · only part was fetched (there are very many)"
+msgstr " · pobrano tylko część (jest ich bardzo dużo)"
+
+#. translators: %1$s, %2$s, %3$s: numbers in bold, %4$s: additional notes (may be empty)
+#: kontrolki-bezpieczenstwa.php:3039
+#, php-format
+msgid "Open reports: high %1$s · medium %2$s · low %3$s%4$s."
+msgstr "Otwarte zgłoszenia: wysokie %1$s · średnie %2$s · niskie %3$s%4$s."
+
+#. translators: %s: date; keep the leading space
+#: kontrolki-bezpieczenstwa.php:3041
+#, php-format
+msgid " (the newest from %s)"
+msgstr " (najnowszy z %s)"
+
+#. translators: %s: number of leaks or "none"
+#: kontrolki-bezpieczenstwa.php:3045
+#, php-format
+msgid "Password leaks with addresses in this domain: %s."
+msgstr "Wycieki haseł z adresami w tej domenie: %s."
+
+#. translators: %s: list of field names
+#: kontrolki-bezpieczenstwa.php:3047
+#, php-format
+msgid "Fields in the moje.cert.pl response (to check why the date is missing): %s"
+msgstr "Pola w odpowiedzi moje.cert.pl (do sprawdzenia, czemu brak daty): %s"
+
+#. translators: %d: number of reports
+#: kontrolki-bezpieczenstwa.php:3050
+#, php-format
+msgid "Low – for information only (%d)"
+msgstr "Niskie – tylko do wiadomości (%d)"
+
+#. translators: %s: link to moje.cert.pl
+#: kontrolki-bezpieczenstwa.php:3057
+#, php-format
+msgid "High reports turn on a red light, medium ones and leaks – a yellow one, low ones are only here. Fix description and recheck: %s."
+msgstr "Wysokie zgłoszenia zapalają czerwoną lampkę, średnie i wycieki – żółtą, niskie są tylko tutaj. Opis naprawy i ponowne sprawdzenie: %s."
+
+#. translators: %1$s: event description, %2$s: event code
+#: kontrolki-bezpieczenstwa.php:3092
+#, php-format
+msgid "%1$s (code %2$s)"
+msgstr "%1$s (kod %2$s)"
+
+#. translators: %s: event code
+#: kontrolki-bezpieczenstwa.php:3094
+#, php-format
+msgid "Event with code %s"
+msgstr "Zdarzenie o kodzie %s"
+
+#: kontrolki-bezpieczenstwa.php:3099
+msgctxt "severity"
+msgid "critical"
+msgstr "krytyczna"
+
+#: kontrolki-bezpieczenstwa.php:3100
+msgctxt "severity"
+msgid "high"
+msgstr "wysoka"
+
+#: kontrolki-bezpieczenstwa.php:3101
+msgctxt "severity"
+msgid "medium"
+msgstr "średnia"
+
+#: kontrolki-bezpieczenstwa.php:3102
+msgctxt "severity"
+msgid "low"
+msgstr "niska"
+
+#: kontrolki-bezpieczenstwa.php:3103
+msgctxt "severity"
+msgid "informational"
+msgstr "informacyjna"
+
+#: kontrolki-bezpieczenstwa.php:3106
+msgctxt "severity"
+msgid "unknown"
+msgstr "nieznana"
+
+#: kontrolki-bezpieczenstwa.php:3164
+msgid "RED LIGHT"
+msgstr "CZERWONA LAMPKA"
+
+#: kontrolki-bezpieczenstwa.php:3164
+msgid "YELLOW LIGHT"
+msgstr "ŻÓŁTA LAMPKA"
+
+#. translators: %s: source name
+#: kontrolki-bezpieczenstwa.php:3165
+#, php-format
+msgid "Source: %s"
+msgstr "Źródło: %s"
+
+#. translators: %s: what happened
+#: kontrolki-bezpieczenstwa.php:3166
+#, php-format
+msgid "What: %s"
+msgstr "Co: %s"
+
+#. translators: %1$s: date and time, %2$s: time zone
+#: kontrolki-bezpieczenstwa.php:3168
+#, php-format
+msgid "When: %1$s (time zone: %2$s)"
+msgstr "Kiedy: %1$s (strefa: %2$s)"
+
+#. translators: %1$s: date and time, %2$s: time zone
+#: kontrolki-bezpieczenstwa.php:3169
+#, php-format
+msgid "Detected: %1$s (time zone: %2$s)"
+msgstr "Wykryto: %1$s (strefa: %2$s)"
+
+#. translators: %s: IP address
+#: kontrolki-bezpieczenstwa.php:3171
+#, php-format
+msgid "IP address: %s"
+msgstr "Adres IP: %s"
+
+#. translators: %s: user
+#: kontrolki-bezpieczenstwa.php:3174
+#, php-format
+msgid "User: %s"
+msgstr "Użytkownik: %s"
+
+#. translators: %d: log entry ID
+#: kontrolki-bezpieczenstwa.php:3180
+#, php-format
+msgid "WP Activity Log entry ID: %d"
+msgstr "ID wpisu w WP Activity Log: %d"
+
+#. translators: %d: event code
+#: kontrolki-bezpieczenstwa.php:3181
+#, php-format
+msgid "Event code: %d"
+msgstr "Kod zdarzenia: %d"
+
+#. translators: %s: severity
+#: kontrolki-bezpieczenstwa.php:3182
+#, php-format
+msgid "Severity: %s"
+msgstr "Waga: %s"
+
+#. translators: %1$s: object, %2$s: event type
+#: kontrolki-bezpieczenstwa.php:3183
+#, php-format
+msgid "Object / event type: %1$s / %2$s"
+msgstr "Obiekt / typ zdarzenia: %1$s / %2$s"
+
+#. translators: %1$d: post ID, %2$s: post type, %3$s: post status
+#: kontrolki-bezpieczenstwa.php:3185
+#, php-format
+msgid "Post/page: ID %1$d (%2$s, %3$s)"
+msgstr "Wpis/strona: ID %1$d (%2$s, %3$s)"
+
+#. translators: %s: browser user agent
+#: kontrolki-bezpieczenstwa.php:3188
+#, php-format
+msgid "Browser: %s"
+msgstr "Przeglądarka: %s"
+
+#. translators: %s: event description
+#: kontrolki-bezpieczenstwa.php:3191
+#, php-format
+msgid "Description: %s"
+msgstr "Opis: %s"
+
+#: kontrolki-bezpieczenstwa.php:3210
+msgid "Details:"
+msgstr "Szczegóły:"
+
+#. translators: %s: list of IDs
+#: kontrolki-bezpieczenstwa.php:3218
+#, php-format
+msgid "WP Activity Log entry IDs: %s"
+msgstr "ID wpisów w WP Activity Log: %s"
+
+#. translators: %s: version number
+#: kontrolki-bezpieczenstwa.php:3222
+#, php-format
+msgid "WP Activity Log version: %s"
+msgstr "Wersja WP Activity Log: %s"
+
+#: kontrolki-bezpieczenstwa.php:3238
+msgid "Hidden administrator account"
+msgstr "Ukryte konto administratora"
+
+#: kontrolki-bezpieczenstwa.php:3239
+msgid "Traces of a known attack"
+msgstr "Ślady znanego ataku"
+
+#: kontrolki-bezpieczenstwa.php:3240
+msgid "Application passwords"
+msgstr "Hasła aplikacji"
+
+#: kontrolki-bezpieczenstwa.php:3241
+msgid "Automatically loaded files"
+msgstr "Pliki ładowane automatycznie"
+
+#: kontrolki-bezpieczenstwa.php:3242
+msgid "Triggers and jobs in the database"
+msgstr "Wyzwalacze i zadania w bazie"
+
+#: kontrolki-bezpieczenstwa.php:3243
+msgid "Important settings changed in the database"
+msgstr "Ważne ustawienia zmienione w bazie"
+
+#: kontrolki-bezpieczenstwa.php:3246
+msgid "Failed logins"
+msgstr "Nieudane logowania"
+
+#: kontrolki-bezpieczenstwa.php:3247
+msgid "Code in content"
+msgstr "Kod w treściach"
+
+#: kontrolki-bezpieczenstwa.php:3248
+msgid "Administrator accounts"
+msgstr "Konta administratorów"
+
+#: kontrolki-bezpieczenstwa.php:3249
+msgid "Roles and account registration"
+msgstr "Role i rejestracja kont"
+
+#: kontrolki-bezpieczenstwa.php:3250
+msgid "Database structure and privileges"
+msgstr "Budowa bazy i jej uprawnienia"
+
+#: kontrolki-bezpieczenstwa.php:3251
+msgid "Other database check results"
+msgstr "Inne wyniki kontroli bazy"
+
+#: kontrolki-bezpieczenstwa.php:3252
+msgid "New accounts"
+msgstr "Nowe konta"
+
+#: kontrolki-bezpieczenstwa.php:3253
+msgid "Role changes"
+msgstr "Zmiany ról"
+
+#: kontrolki-bezpieczenstwa.php:3254
+msgid "Other account changes"
+msgstr "Inne zmiany kont"
+
+#: kontrolki-bezpieczenstwa.php:3255
+msgid "Plugins and themes"
+msgstr "Wtyczki i motywy"
+
+#: kontrolki-bezpieczenstwa.php:3256
+msgid "File editing in the dashboard"
+msgstr "Edycja plików w panelu"
+
+#: kontrolki-bezpieczenstwa.php:3257
+msgid "Site settings"
+msgstr "Ustawienia strony"
+
+#: kontrolki-bezpieczenstwa.php:3258
+msgid "Passwords"
+msgstr "Hasła"
+
+#: kontrolki-bezpieczenstwa.php:3259
+msgid "Logins from new addresses"
+msgstr "Logowania z nowych adresów"
+
+#: kontrolki-bezpieczenstwa.php:3260
+msgid "Other important events"
+msgstr "Inne ważne zdarzenia"
+
+#. translators: a name in quotation marks
+#: kontrolki-bezpieczenstwa.php:3376
+#, php-format
+msgid "“%s”"
+msgstr "„%s”"
+
+#. translators: %s: list of matters
+#: kontrolki-bezpieczenstwa.php:3396
+#, php-format
+msgid "Attention – check first: %s."
+msgstr "Uwaga – najpierw sprawdź: %s."
+
+#: kontrolki-bezpieczenstwa.php:3396
+msgid "The other red ones come from an account and address that logged in here before – check whether you recognize them."
+msgstr "Pozostałe czerwone pochodzą z konta i adresu, z których już tu logowano – sprawdź, czy je rozpoznajesz."
+
+#: kontrolki-bezpieczenstwa.php:3396
+msgid "Details below, in red."
+msgstr "Szczegóły niżej, na czerwono."
+
+#. translators: %s: list of matters
+#: kontrolki-bezpieczenstwa.php:3399
+#, php-format
+msgid "Red lights: %s. They come from an account and address that logged in here before – check whether you recognize these changes. If you do, confirm them."
+msgstr "Czerwone lampki: %s. Pochodzą z konta i adresu, z których już tu logowano – sprawdź, czy rozpoznajesz te zmiany. Jeśli tak, potwierdź je."
+
+#: kontrolki-bezpieczenstwa.php:3401
+msgid "The lights may be incomplete – part of the check did not work. What happened is described at the top of the page."
+msgstr "Lampki mogą być niepełne – część sprawdzania nie zadziałała. Co się stało, opisano na górze strony."
+
+#. translators: %s: list of matters
+#: kontrolki-bezpieczenstwa.php:3403
+#, php-format
+msgid "Nothing urgent. To look through when you have a moment: %s."
+msgstr "Nic pilnego. Do przejrzenia, gdy będzie chwila: %s."
+
+#. translators: %d: number of days
+#: kontrolki-bezpieczenstwa.php:3405
+#, php-format
+msgid "No open lights from the last %d day, but there are notes about the check itself – see the top of the page."
+msgid_plural "No open lights from the last %d days, but there are notes about the check itself – see the top of the page."
+msgstr[0] "Brak otwartych lampek z ostatniego %d dnia, ale są uwagi o samym sprawdzaniu – zobacz górę strony."
+msgstr[1] "Brak otwartych lampek z ostatnich %d dni, ale są uwagi o samym sprawdzaniu – zobacz górę strony."
+msgstr[2] "Brak otwartych lampek z ostatnich %d dni, ale są uwagi o samym sprawdzaniu – zobacz górę strony."
+
+#. translators: %d: number of days
+#: kontrolki-bezpieczenstwa.php:3407
+#, php-format
+msgid "All calm – no open lights in the checked range (last %d day)."
+msgid_plural "All calm – no open lights in the checked range (last %d days)."
+msgstr[0] "Wszystko spokojnie – brak otwartych lampek w sprawdzonym zakresie (ostatni %d dzień)."
+msgstr[1] "Wszystko spokojnie – brak otwartych lampek w sprawdzonym zakresie (ostatnie %d dni)."
+msgstr[2] "Wszystko spokojnie – brak otwartych lampek w sprawdzonym zakresie (ostatnie %d dni)."
+
+#. translators: %1$d: number of days, %2$s: date and time
+#: kontrolki-bezpieczenstwa.php:3411
+#, php-format
+msgid "SUMMARY OF LIGHTS (last %1$d day, as of %2$s)"
+msgid_plural "SUMMARY OF LIGHTS (last %1$d days, as of %2$s)"
+msgstr[0] "PODSUMOWANIE LAMPEK (ostatnie %1$d dni, stan z %2$s)"
+msgstr[1] "PODSUMOWANIE LAMPEK (ostatnie %1$d dni, stan z %2$s)"
+msgstr[2] "PODSUMOWANIE LAMPEK (ostatnie %1$d dni, stan z %2$s)"
+
+#. translators: %1$d: number of red lights, %2$d: number of yellow lights
+#: kontrolki-bezpieczenstwa.php:3414
+#, php-format
+msgid "Total: %1$d red and %2$d yellow lights."
+msgstr "Razem: %1$d czerwonych i %2$d żółtych lampek."
+
+#. translators: light color in a plain-text summary
+#: kontrolki-bezpieczenstwa.php:3418
+msgid "RED"
+msgstr "CZERWONA"
+
+#. translators: light color in a plain-text summary
+#: kontrolki-bezpieczenstwa.php:3418
+msgid "YELLOW"
+msgstr "ŻÓŁTA"
+
+#. translators: %1$s: comma-separated list, %2$s: the last item
+#: kontrolki-bezpieczenstwa.php:3492
+#, php-format
+msgid "%1$s and %2$s"
+msgstr "%1$s i %2$s"
+
+#. translators: %1$s: comma-separated list, %2$d: number of the remaining items
+#: kontrolki-bezpieczenstwa.php:3495
+#, php-format
+msgid "%1$s and %2$d other"
+msgid_plural "%1$s and %2$d others"
+msgstr[0] "%1$s i %2$d inna"
+msgstr[1] "%1$s i %2$d inne"
+msgstr[2] "%1$s i %2$d innych"
+
+#: kontrolki-bezpieczenstwa.php:3525
+msgid "someone not logged in"
+msgstr "ktoś niezalogowany"
+
+#. translators: %1$s: user name, %2$s: IP address
+#: kontrolki-bezpieczenstwa.php:3526
+#, php-format
+msgid "%1$s from %2$s"
+msgstr "%1$s z %2$s"
+
+#. translators: used in: someone from an unknown address
+#: kontrolki-bezpieczenstwa.php:3526
+msgid "an unknown address"
+msgstr "nieznanego adresu"
+
+#. translators: %1$s: user name, %2$s: IP address
+#: kontrolki-bezpieczenstwa.php:3536
+#, php-format
+msgid "Everything from your account (%1$s) and from the address %2$s, which this account has logged in from many times. That does not prove it was you – check whether you recognize these changes."
+msgstr "Wszystko z twojego konta (%1$s) i z adresu %2$s, z którego to konto logowało się już wiele razy. To nie dowodzi, że to Ty – sprawdź, czy rozpoznajesz te zmiany."
+
+#. translators: %1$s: user name, %2$s: IP address
+#: kontrolki-bezpieczenstwa.php:3537
+#, php-format
+msgid "Everything from the account %1$s and from the address %2$s, which this account has logged in from many times. That does not prove who it was – check whether you recognize these changes."
+msgstr "Wszystko z konta %1$s i z adresu %2$s, z którego to konto logowało się już wiele razy. To nie dowodzi, kto to był – sprawdź, czy rozpoznajesz te zmiany."
+
+#. translators: %s: list of users and addresses
+#: kontrolki-bezpieczenstwa.php:3541
+#, php-format
+msgid "Who and from where: %s."
+msgstr "Kto i skąd: %s."
+
+#. translators: %s: list of accounts
+#: kontrolki-bezpieczenstwa.php:3611
+#, php-format
+msgid "An account with administrator rights that is not visible on the regular list of users: %s."
+msgstr "Konto z prawami administratora, którego nie widać na zwykłej liście użytkowników: %s."
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:3611
+#, php-format
+msgid "Account with administrator capabilities but no role: %s"
+msgstr "Konto z uprawnieniami administratora bez roli: %s"
+
+#. translators: %s: login and e-mail
+#: kontrolki-bezpieczenstwa.php:3612
+msgid "This is serious – this is how accounts are hidden after a break-in. Copy the details and pass them to a WordPress specialist or your hosting company."
+msgstr "To poważne – tak ukrywa się konta po włamaniu. Skopiuj szczegóły i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#. translators: %s: list of findings
+#: kontrolki-bezpieczenstwa.php:3615
+#, php-format
+msgid "Traces similar to the December 2026 attack on customers of a Polish hosting company: %s."
+msgstr "Ślady podobne do ataku na klientów jednego z polskich hostingów z grudnia 2026: %s."
+
+#: kontrolki-bezpieczenstwa.php:3616
+msgid "Check Users and application passwords right away. Copy the details and pass them to a WordPress specialist or your hosting company."
+msgstr "Sprawdź od razu Użytkowników i hasła aplikacji. Skopiuj szczegóły i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#: kontrolki-bezpieczenstwa.php:3616
+msgid "If it is a real user, mark it as reviewed."
+msgstr "Jeśli to prawdziwy użytkownik, oznacz jako sprawdzone."
+
+#. translators: %1$s: application password name, %2$s: user login
+#: kontrolki-bezpieczenstwa.php:3625
+#, php-format
+msgid "“%1$s” (%2$s)"
+msgstr "„%1$s” (%2$s)"
+
+#. translators: %1$s: application password name, %2$s: user login
+#: kontrolki-bezpieczenstwa.php:3629
+#, php-format
+msgid "“%1$s” of account %2$s"
+msgstr "„%1$s” konta %2$s"
+
+#. translators: %s: list of passwords
+#: kontrolki-bezpieczenstwa.php:3638
+#, php-format
+msgid "New or suspicious application passwords: %s."
+msgstr "Nowe lub podejrzane hasła aplikacji: %s."
+
+#. translators: %s: list of items
+#: kontrolki-bezpieczenstwa.php:3641 kontrolki-bezpieczenstwa.php:3666
+#, php-format
+msgid "To confirm once: %s."
+msgstr "Do jednorazowego potwierdzenia: %s."
+
+#. translators: %s: list of passwords
+#: kontrolki-bezpieczenstwa.php:3644
+#, php-format
+msgid "On an administrator account: %s – better move such passwords to a separate account with the Editor role (instructions in the details)."
+msgstr "Na koncie administratora: %s – lepiej przenieść na osobne konto z rolą Redaktor (instrukcja w szczegółach)."
+
+#: kontrolki-bezpieczenstwa.php:3647
+msgid "If it is not your application's password, remove it in the account profile – changing the password alone does not turn it off."
+msgstr "Jeśli to nie hasło Twojej aplikacji, usuń je w profilu konta – sama zmiana hasła go nie wyłącza."
+
+#: kontrolki-bezpieczenstwa.php:3647
+msgid "If you know these passwords (e.g. of an app on a computer or phone), click “Mark as reviewed”."
+msgstr "Jeśli znasz te hasła (np. aplikacji na komputerze lub telefonie), kliknij „Sprawdzone”."
+
+#. translators: %s: list of files
+#: kontrolki-bezpieczenstwa.php:3663
+#, php-format
+msgid "New or changed files that WordPress runs by itself: %s."
+msgstr "Nowe lub zmienione pliki, które WordPress uruchamia sam: %s."
+
+#. translators: %s: list of files
+#: kontrolki-bezpieczenstwa.php:3666
+#, php-format
+msgid "Automatically run files, to confirm once: %s."
+msgstr "Pliki uruchamiane automatycznie, do jednorazowego potwierdzenia: %s."
+
+#: kontrolki-bezpieczenstwa.php:3669
+msgid "If you did not install anything, do not delete the file right away – copy the details and pass them to a WordPress specialist or your hosting company."
+msgstr "Jeśli niczego nie instalowałeś, nie usuwaj pliku od razu – skopiuj szczegóły i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#: kontrolki-bezpieczenstwa.php:3669
+msgid "Such files are often added by the hosting company or a caching plugin. If you know them, click “Mark as reviewed”."
+msgstr "Takie pliki często dodaje hosting albo wtyczka pamięci podręcznej. Jeśli je znasz, kliknij „Sprawdzone”."
+
+#. translators: %s: list of database objects
+#: kontrolki-bezpieczenstwa.php:3672
+#, php-format
+msgid "The database has triggers, jobs or routines that WordPress does not use: %s."
+msgstr "W bazie są wyzwalacze, zadania lub procedury, których WordPress nie używa: %s."
+
+#: kontrolki-bezpieczenstwa.php:3673
+msgid "This is a typical trace of a break-in (this is how the “bloguser” account used to be created). Copy the details and pass them to a WordPress specialist or your hosting company."
+msgstr "To typowy ślad włamania (w ten sposób powstawało kiedyś konto „bloguser”). Skopiuj szczegóły i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#. translators: %s: list of settings
+#: kontrolki-bezpieczenstwa.php:3676
+#, php-format
+msgid "These settings changed in the database, and the logs have no trace of who did it: %s."
+msgstr "Te ustawienia zmieniły się w bazie, a w logach nie ma śladu, kto to zrobił: %s."
+
+#. translators: %s: name of the setting
+#: kontrolki-bezpieczenstwa.php:3677
+msgid "If you did not change them yourself, check them in Settings."
+msgstr "Jeśli sam ich nie zmieniałeś, sprawdź je w Ustawieniach."
+
+#. translators: %s: list of reports
+#: kontrolki-bezpieczenstwa.php:3680
+#, php-format
+msgid "Results from moje.cert.pl: %s."
+msgstr "Wyniki z moje.cert.pl: %s."
+
+#: kontrolki-bezpieczenstwa.php:3682
+msgid "CERT found a serious problem from the outside. The description and the way to fix it are in moje.cert.pl – pass them to a WordPress specialist or your hosting company. The light will go off when CERT stops reporting it."
+msgstr "CERT znalazł z zewnątrz poważny problem. Opis i sposób naprawy są w moje.cert.pl – przekaż je specjaliście od WordPressa albo firmie hostingowej. Lampka zgaśnie, gdy CERT przestanie to zgłaszać."
+
+#: kontrolki-bezpieczenstwa.php:3683
+msgid "The description and the way to fix it are in moje.cert.pl. The light will go off when CERT stops reporting it, or mark it as reviewed."
+msgstr "Opis i sposób naprawy są w moje.cert.pl. Lampka zgaśnie, gdy CERT przestanie to zgłaszać, albo oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:3687
+msgid "The details are in Wordfence."
+msgstr "Szczegóły są w Wordfence."
+
+#. translators: %1$s: IP address, %2$d: number of failed attempts, %3$s: user
+#: kontrolki-bezpieczenstwa.php:3701
+#, php-format
+msgid "%1$s (%2$d mistake, then a successful login as %3$s)"
+msgid_plural "%1$s (%2$d mistakes, then a successful login as %3$s)"
+msgstr[0] "%1$s (%2$d pomyłka, potem udane logowanie jako %3$s)"
+msgstr[1] "%1$s (%2$d pomyłki, potem udane logowanie jako %3$s)"
+msgstr[2] "%1$s (%2$d pomyłek, potem udane logowanie jako %3$s)"
+
+#. translators: %s: list of addresses
+#: kontrolki-bezpieczenstwa.php:3704
+#, php-format
+msgid "Someone logged in from an address that had failed attempts before: %s."
+msgstr "Ktoś zalogował się z adresu, z którego wcześniej były nieudane próby: %s."
+
+#. translators: %d: number of IP addresses
+#: kontrolki-bezpieczenstwa.php:3706
+#, php-format
+msgid "On top of that, %d address guessed passwords without success."
+msgid_plural "On top of that, %d addresses guessed passwords without success."
+msgstr[0] "Do tego %d adres zgadywało hasła bez skutku."
+msgstr[1] "Do tego %d adresy zgadywało hasła bez skutku."
+msgstr[2] "Do tego %d adresów zgadywało hasła bez skutku."
+
+#: kontrolki-bezpieczenstwa.php:3708
+msgid "If it was not you (e.g. a few mistakes in the password), change this account's password right away."
+msgstr "Jeśli to nie byłeś ty (np. kilka pomyłek w haśle), od razu zmień hasło tego konta."
+
+#. translators: %1$d: number of IP addresses, %2$s: list of addresses
+#: kontrolki-bezpieczenstwa.php:3710
+#, php-format
+msgid "Someone tried to guess passwords to existing accounts from %1$d address: %2$s. Nobody succeeded."
+msgid_plural "Someone tried to guess passwords to existing accounts from %1$d addresses: %2$s. Nobody succeeded."
+msgstr[0] "Ktoś próbował zgadnąć hasła do istniejących kont z %1$d adresu: %2$s. Nikomu się nie udało."
+msgstr[1] "Ktoś próbował zgadnąć hasła do istniejących kont z %1$d adresów: %2$s. Nikomu się nie udało."
+msgstr[2] "Ktoś próbował zgadnąć hasła do istniejących kont z %1$d adresów: %2$s. Nikomu się nie udało."
+
+#: kontrolki-bezpieczenstwa.php:3711
+msgid "Wordfence usually blocks such addresses by itself. A strong password and two-step login are enough."
+msgstr "Wordfence zwykle sam blokuje takie adresy. Wystarczy mocne hasło i logowanie dwuetapowe."
+
+#. translators: %d: number of posts and pages
+#: kontrolki-bezpieczenstwa.php:3723
+#, php-format
+msgid "%d post or page"
+msgid_plural "%d posts or pages"
+msgstr[0] "%d wpis lub strona"
+msgstr[1] "%d wpisy lub strony"
+msgstr[2] "%d wpisów lub stron"
+
+#. translators: %d: number of comments
+#: kontrolki-bezpieczenstwa.php:3726
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] "%d komentarz"
+msgstr[1] "%d komentarze"
+msgstr[2] "%d komentarzy"
+
+#. translators: %d: number of options
+#: kontrolki-bezpieczenstwa.php:3729
+#, php-format
+msgid "%d option in the database"
+msgid_plural "%d options in the database"
+msgstr[0] "%d opcja w bazie"
+msgstr[1] "%d opcje w bazie"
+msgstr[2] "%d opcji w bazie"
+
+#. translators: %s: list such as “2 posts or pages, 1 comment”
+#: kontrolki-bezpieczenstwa.php:3731
+#, php-format
+msgid "Code found in content: %s."
+msgstr "Kod znaleziony w treściach: %s."
+
+#. translators: %d: number of items
+#: kontrolki-bezpieczenstwa.php:3733
+#, php-format
+msgid "Of these, %d looks dangerous (e.g. eval, base64)."
+msgid_plural "Of these, %d look dangerous (e.g. eval, base64)."
+msgstr[0] "Z tego %d wygląda groźnie (np. eval, base64)."
+msgstr[1] "Z tego %d wyglądają groźnie (np. eval, base64)."
+msgstr[2] "Z tego %d wygląda groźnie (np. eval, base64)."
+
+#: kontrolki-bezpieczenstwa.php:3734
+msgid "Dangerous-looking code is a common trace of a break-in – copy these items and pass them to a WordPress specialist or your hosting company."
+msgstr "Groźnie wyglądający kod to częsty ślad włamania – skopiuj te pozycje i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#: kontrolki-bezpieczenstwa.php:3736
+msgid "Usually these are embeds from other sites (forms, widgets, frames). If you know them, mark them as reviewed."
+msgstr "Zwykle to osadzenia z innych stron (formularze, widżety, ramki). Jeśli je znasz, oznacz jako sprawdzone."
+
+#. translators: %s: list of accounts
+#: kontrolki-bezpieczenstwa.php:3741
+#, php-format
+msgid "New or changed administrator accounts: %s."
+msgstr "Nowe albo zmienione konta administratora: %s."
+
+#. translators: %s: list of accounts
+#: kontrolki-bezpieczenstwa.php:3741
+#, php-format
+msgid "Administrator accounts to confirm once: %s."
+msgstr "Konta administratorów do jednorazowego potwierdzenia: %s."
+
+#: kontrolki-bezpieczenstwa.php:3742
+msgid "If you did not create or change this account, this is serious – copy the details and pass them to a WordPress specialist or your hosting company."
+msgstr "Jeśli nie zakładałeś ani nie zmieniałeś tego konta, to poważne – skopiuj szczegóły i przekaż specjaliście od WordPressa albo firmie hostingowej."
+
+#: kontrolki-bezpieczenstwa.php:3742
+msgid "If you know these accounts, click “Mark as reviewed” – they will light up again only when something changes in them."
+msgstr "Jeśli znasz te konta, kliknij „Sprawdzone” – zapalą się znowu dopiero, gdy coś się w nich zmieni."
+
+#. translators: %1$d: number of accounts, %2$s: list of names
+#: kontrolki-bezpieczenstwa.php:3749
+#, php-format
+msgid "Created %1$d account: %2$s."
+msgid_plural "Created %1$d accounts: %2$s."
+msgstr[0] "Utworzono %1$d konto: %2$s."
+msgstr[1] "Utworzono %1$d konta: %2$s."
+msgstr[2] "Utworzono %1$d kont: %2$s."
+
+#. translators: %s: list such as “john → editor”
+#: kontrolki-bezpieczenstwa.php:3759
+#, php-format
+msgid "Roles changed: %s."
+msgstr "Zmieniono role: %s."
+
+#. translators: %s: list of accounts
+#: kontrolki-bezpieczenstwa.php:3767
+#, php-format
+msgid "Password changes and resets: %s."
+msgstr "Zmiany i resety haseł: %s."
+
+#: kontrolki-bezpieczenstwa.php:3770
+msgctxt "plugin or theme action"
+msgid "installation"
+msgstr "instalacja"
+
+#: kontrolki-bezpieczenstwa.php:3771
+msgctxt "plugin or theme action"
+msgid "activation"
+msgstr "włączenie"
+
+#: kontrolki-bezpieczenstwa.php:3772
+msgctxt "plugin or theme action"
+msgid "removal"
+msgstr "usunięcie"
+
+#: kontrolki-bezpieczenstwa.php:3773
+msgctxt "plugin or theme action"
+msgid "update"
+msgstr "aktualizacja"
+
+#: kontrolki-bezpieczenstwa.php:3774
+msgctxt "plugin or theme action"
+msgid "deactivation"
+msgstr "wyłączenie"
+
+#: kontrolki-bezpieczenstwa.php:3780
+msgctxt "plugin or theme action"
+msgid "change"
+msgstr "zmiana"
+
+#. translators: %s: list such as “Akismet (update, activation)”
+#: kontrolki-bezpieczenstwa.php:3791
+#, php-format
+msgid "Changes to plugins and themes: %s."
+msgstr "Zmiany wtyczek i motywów: %s."
+
+#. translators: %s: browser and system
+#: kontrolki-bezpieczenstwa.php:3805
+#, php-format
+msgid "%s, as usual"
+msgstr "%s, jak zwykle"
+
+#. translators: %1$s: user names, %2$s: list of addresses
+#: kontrolki-bezpieczenstwa.php:3813
+#, php-format
+msgid "The account %1$s logged in from addresses that had not appeared before: %2$s."
+msgstr "Konto %1$s logowało się z adresów, których wcześniej nie było: %2$s."
+
+#. translators: %s: the first two parts of an IP address, e.g. 83.21
+#: kontrolki-bezpieczenstwa.php:3815
+#, php-format
+msgid "All of them are from the same network (%s.x.x), so probably from one place."
+msgstr "Wszystkie są z tej samej sieci (%s.x.x), więc pewnie z jednego miejsca."
+
+#: kontrolki-bezpieczenstwa.php:3818
+msgid "You do not need to remember the address: recall where you were at the time. The browser and system are the same as usual, so if it fits, mark it as reviewed."
+msgstr "Adresu nie trzeba pamiętać: przypomnij sobie, gdzie wtedy byłeś. Przeglądarka i system są takie jak zwykle, więc jeśli to pasuje, oznacz jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:3819
+msgid "You do not need to remember the address: recall where you were at the time and which device you logged in from. If it fits, mark it as reviewed; if not – change the password."
+msgstr "Adresu nie trzeba pamiętać: przypomnij sobie, gdzie wtedy byłeś i z jakiego urządzenia się logowałeś. Jeśli to pasuje, oznacz jako sprawdzone; jeśli nie – zmień hasło."
+
+#: kontrolki-bezpieczenstwa.php:3828
+msgid "If it was you, click “Mark as reviewed”."
+msgstr "Jeśli to ty, kliknij „Sprawdzone”."
+
+#: kontrolki-bezpieczenstwa.php:3828
+msgid "Check whether you know who did it. If you do, click “Mark as reviewed”."
+msgstr "Sprawdź, czy wiesz, kto to zrobił. Jeśli tak, kliknij „Sprawdzone”."
+
+#: kontrolki-bezpieczenstwa.php:3831
+msgid "If you know it, mark it as reviewed."
+msgstr "Jeśli to znasz, oznacz jako sprawdzone."
+
+#. translators: %d: number of red lights
+#: kontrolki-bezpieczenstwa.php:3854
+#, php-format
+msgid "%d red"
+msgid_plural "%d red"
+msgstr[0] "%d czerwona"
+msgstr[1] "%d czerwone"
+msgstr[2] "%d czerwonych"
+
+#. translators: %d: number of yellow lights
+#: kontrolki-bezpieczenstwa.php:3855
+#, php-format
+msgid "%d yellow"
+msgid_plural "%d yellow"
+msgstr[0] "%d żółta"
+msgstr[1] "%d żółte"
+msgstr[2] "%d żółtych"
+
+#. translators: %d: number of matters (groups of lights)
+#: kontrolki-bezpieczenstwa.php:3856
+#, php-format
+msgid "in %d matter"
+msgid_plural "in %d matters"
+msgstr[0] "w %d sprawie"
+msgstr[1] "w %d sprawach"
+msgstr[2] "w %d sprawach"
+
+#. translators: %1$s: e.g. “3 red”, %2$s: e.g. “2 yellow”, %3$s: e.g. “in 4 matters”
+#: kontrolki-bezpieczenstwa.php:3857
+#, php-format
+msgid "Total %1$s and %2$s – %3$s, from the most important:"
+msgstr "Razem %1$s i %2$s – %3$s, od najważniejszej:"
+
+#: kontrolki-bezpieczenstwa.php:3863
+msgid "Select the whole matter for marking"
+msgstr "Zaznacz całą sprawę do oznaczenia"
+
+#. translators: %s: name of the matter
+#: kontrolki-bezpieczenstwa.php:3863 kontrolki-bezpieczenstwa.php:4211
+#, php-format
+msgid "Select: %s"
+msgstr "Zaznacz: %s"
+
+#: kontrolki-bezpieczenstwa.php:3866
+msgid "known account and address"
+msgstr "znane konto i adres"
+
+#. translators: %d: number of lights
+#: kontrolki-bezpieczenstwa.php:3876
+#, php-format
+msgid "Show (%d)"
+msgstr "Pokaż (%d)"
+
+#. translators: %1$s: name of the matter, %2$d: number of lights
+#: kontrolki-bezpieczenstwa.php:3877
+#, php-format
+msgid "Mark “%1$s” (%2$d) as reviewed?"
+msgstr "Oznaczyć „%1$s” (%2$d) jako sprawdzone?"
+
+#: kontrolki-bezpieczenstwa.php:3883 kontrolki-bezpieczenstwa.php:4228 kontrolki-bezpieczenstwa.php:4253
+msgid "Mark as reviewed"
+msgstr "Sprawdzone"
+
+#. translators: %s: list of matters
+#: kontrolki-bezpieczenstwa.php:3894
+#, php-format
+msgid "…and also: %s."
+msgstr "…i jeszcze: %s."
+
+#: kontrolki-bezpieczenstwa.php:3916
+msgctxt "menu label"
+msgid "Security indicators"
+msgstr "Kontrolki"
+
+#: kontrolki-bezpieczenstwa.php:3919 kontrolki-bezpieczenstwa.php:3929 kontrolki-bezpieczenstwa.php:4181
+msgid "Security indicators"
+msgstr "Kontrolki bezpieczeństwa"
+
+#: kontrolki-bezpieczenstwa.php:3944
+msgctxt "light color"
+msgid "Red"
+msgstr "Czerwona"
+
+#: kontrolki-bezpieczenstwa.php:3944
+msgctxt "light color"
+msgid "Yellow"
+msgstr "Żółta"
+
+#: kontrolki-bezpieczenstwa.php:3944
+msgctxt "light color"
+msgid "Green"
+msgstr "Zielona"
+
+#: kontrolki-bezpieczenstwa.php:3950
+msgid "database check"
+msgstr "kontrola bazy danych"
+
+#: kontrolki-bezpieczenstwa.php:3955
+msgid "Wordfence (data from the database)"
+msgstr "Wordfence (dane z bazy)"
+
+#: kontrolki-bezpieczenstwa.php:3955
+msgid "WP Activity Log logs"
+msgstr "logi WP Activity Log"
+
+#. translators: %1$d, %2$d, %3$d: numbers of blocks, the same groups as on the Wordfence dashboard
+#: kontrolki-bezpieczenstwa.php:3964
+#, php-format
+msgid "Wordfence firewall (7 days) blocked: complex %1$d · brute force %2$d · blocklist %3$d."
+msgstr "Zapora Wordfence (7 dni) zablokowała: złożone %1$d · brute force %2$d · czarna lista %3$d."
+
+#: kontrolki-bezpieczenstwa.php:3970 kontrolki-bezpieczenstwa.php:4254
+msgid "Database check"
+msgstr "Kontrola bazy danych"
+
+#: kontrolki-bezpieczenstwa.php:3973
+msgid "Check the database now"
+msgstr "Sprawdź bazę teraz"
+
+#. translators: %1$s: date and time, %2$s: time span
+#: kontrolki-bezpieczenstwa.php:3974
+#, php-format
+msgid "Last check: %1$s (%2$s ago). Automatically every hour."
+msgstr "Ostatnie sprawdzenie: %1$s (%2$s temu). Automatycznie co godzinę."
+
+#: kontrolki-bezpieczenstwa.php:3974
+msgid "The database has not been checked yet."
+msgstr "Baza nie była jeszcze sprawdzana."
+
+#: kontrolki-bezpieczenstwa.php:3989
+msgid "What was checked"
+msgstr "Co sprawdzono"
+
+#: kontrolki-bezpieczenstwa.php:3989
+msgid "Result"
+msgstr "Wynik"
+
+#: kontrolki-bezpieczenstwa.php:3989 kontrolki-bezpieczenstwa.php:4224
+msgid "Details"
+msgstr "Szczegóły"
+
+#: kontrolki-bezpieczenstwa.php:4001
+msgid "check failed"
+msgstr "kontrola się nie udała"
+
+#. translators: %d: number of lights
+#: kontrolki-bezpieczenstwa.php:4003
+#, php-format
+msgid "%d to check"
+msgstr "%d do sprawdzenia"
+
+#: kontrolki-bezpieczenstwa.php:4005
+msgid "checked in part"
+msgstr "sprawdzone częściowo"
+
+#: kontrolki-bezpieczenstwa.php:4007
+msgid "all right"
+msgstr "w porządku"
+
+#. translators: %s: database error message
+#: kontrolki-bezpieczenstwa.php:4011
+#, php-format
+msgid "Error: %s. The results of the last successful check are shown."
+msgstr "Błąd: %s. Pokazano wyniki ostatniej udanej kontroli."
+
+#. translators: %s: list of attack types with counts
+#: kontrolki-bezpieczenstwa.php:4024
+#, php-format
+msgid "Most frequent attacks stopped by the firewall: %s."
+msgstr "Najczęstsze ataki zatrzymane przez zaporę: %s."
+
+#: kontrolki-bezpieczenstwa.php:4026
+msgid "In the last 7 days Live Traffic has no attacks stopped by the firewall rules (e.g. SQL injection attempts)."
+msgstr "W ostatnich 7 dniach w Live Traffic nie ma ataków zatrzymanych przez reguły zapory (np. prób wstrzyknięć SQL)."
+
+#: kontrolki-bezpieczenstwa.php:4028
+msgid "Blocked attacks are information, not a light – the firewall did its job. A light comes on only when someone later logged in from a blocked address or the Wordfence scanner reported a high or critical problem."
+msgstr "Zablokowane ataki to informacja, nie lampka – zapora zrobiła swoje. Lampka zapala się dopiero, gdy z blokowanego adresu ktoś się potem zalogował albo skaner Wordfence zgłosił wysoki lub krytyczny problem."
+
+#: kontrolki-bezpieczenstwa.php:4054
+msgid "HTTPS connection"
+msgstr "Połączenie HTTPS"
+
+#: kontrolki-bezpieczenstwa.php:4054
+msgctxt "HTTPS connection"
+msgid "active"
+msgstr "aktywne"
+
+#: kontrolki-bezpieczenstwa.php:4054
+msgctxt "HTTPS connection"
+msgid "none"
+msgstr "brak"
+
+#: kontrolki-bezpieczenstwa.php:4054
+msgid "The site works without encryption – passwords go in plain text when logging in. Turn on an SSL certificate with your hosting company."
+msgstr "Strona działa bez szyfrowania – hasła przy logowaniu idą otwartym tekstem. Włącz certyfikat SSL u firmy hostingowej."
+
+#: kontrolki-bezpieczenstwa.php:4067 kontrolki-bezpieczenstwa.php:4069 kontrolki-bezpieczenstwa.php:4071
+msgid "Wordfence firewall"
+msgstr "Zapora Wordfence"
+
+#: kontrolki-bezpieczenstwa.php:4067
+msgctxt "firewall"
+msgid "on"
+msgstr "włączona"
+
+#: kontrolki-bezpieczenstwa.php:4069
+msgid "learning mode"
+msgstr "tryb nauki"
+
+#: kontrolki-bezpieczenstwa.php:4069
+msgid "For now the firewall is only learning and does not block attacks. After a week switch it in Wordfence → Firewall to “Enabled and Protecting”."
+msgstr "Zapora na razie tylko się uczy i nie blokuje ataków. Po tygodniu przełącz ją w Wordfence → Zapora na „Włączona i chroni”."
+
+#: kontrolki-bezpieczenstwa.php:4071
+msgctxt "firewall"
+msgid "off"
+msgstr "wyłączona"
+
+#: kontrolki-bezpieczenstwa.php:4071
+msgid "Turn it on in Wordfence → Firewall."
+msgstr "Włącz ją w Wordfence → Zapora."
+
+#: kontrolki-bezpieczenstwa.php:4075
+msgid "Login protection"
+msgstr "Ochrona logowania"
+
+#: kontrolki-bezpieczenstwa.php:4075
+msgctxt "login protection"
+msgid "on"
+msgstr "włączona"
+
+#: kontrolki-bezpieczenstwa.php:4075
+msgctxt "login protection"
+msgid "off"
+msgstr "wyłączona"
+
+#: kontrolki-bezpieczenstwa.php:4075
+msgid "Blocking of password guessing – it is turned on in Wordfence → All Options → Brute Force Protection."
+msgstr "Blokowanie zgadywania haseł – włącza się w Wordfence → Wszystkie opcje → Ochrona przed brute force."
+
+#: kontrolki-bezpieczenstwa.php:4080 kontrolki-bezpieczenstwa.php:4082 kontrolki-bezpieczenstwa.php:4085
+msgid "Wordfence scan"
+msgstr "Skan Wordfence"
+
+#. translators: %d: number of scanner issues
+#: kontrolki-bezpieczenstwa.php:4080
+#, php-format
+msgid "%d problem"
+msgid_plural "%d problems"
+msgstr[0] "%d problem"
+msgstr[1] "%d problemy"
+msgstr[2] "%d problemów"
+
+#: kontrolki-bezpieczenstwa.php:4082
+msgid "not yet run"
+msgstr "jeszcze nie było"
+
+#: kontrolki-bezpieczenstwa.php:4082
+msgid "Run a scan in Wordfence → Scan."
+msgstr "Uruchom skan w Wordfence → Skaner."
+
+#. translators: %s: time span
+#: kontrolki-bezpieczenstwa.php:4085
+#, php-format
+msgid "clean · %s ago"
+msgstr "czysto · %s temu"
+
+#: kontrolki-bezpieczenstwa.php:4085
+msgid "The last scan was long ago – check whether automatic scanning in Wordfence works."
+msgstr "Ostatni skan był dawno – sprawdź, czy automatyczne skanowanie w Wordfence działa."
+
+#: kontrolki-bezpieczenstwa.php:4095
+msgid "File editor in the dashboard"
+msgstr "Edytor plików w panelu"
+
+#: kontrolki-bezpieczenstwa.php:4095
+msgctxt "file editor"
+msgid "on"
+msgstr "włączony"
+
+#: kontrolki-bezpieczenstwa.php:4095
+msgctxt "file editor"
+msgid "off"
+msgstr "wyłączony"
+
+#: kontrolki-bezpieczenstwa.php:4095
+msgid "Someone who takes over an administrator account can change the site's code through it. It is turned off in the wp-config.php file:"
+msgstr "Ktoś, kto przejmie konto administratora, może przez niego zmienić kod strony. Wyłącza się go w pliku wp-config.php:"
+
+#: kontrolki-bezpieczenstwa.php:4104
+msgid "Security status"
+msgstr "Stan zabezpieczeń"
+
+#. translators: %s: time span
+#: kontrolki-bezpieczenstwa.php:4131
+#, php-format
+msgid "Database checked %s ago."
+msgstr "Baza danych sprawdzona %s temu."
+
+#: kontrolki-bezpieczenstwa.php:4133
+msgid "The database has not been checked yet – open the details."
+msgstr "Baza danych nie była jeszcze sprawdzana – otwórz szczegóły."
+
+#: kontrolki-bezpieczenstwa.php:4135
+msgid "Open Security indicators"
+msgstr "Otwórz Kontrolki"
+
+#: kontrolki-bezpieczenstwa.php:4141
+msgid "Problem with the lights:"
+msgstr "Problem z lampkami:"
+
+#: kontrolki-bezpieczenstwa.php:4141
+msgid "Information:"
+msgstr "Informacja:"
+
+#. translators: %s: WP Activity Log version
+#: kontrolki-bezpieczenstwa.php:4145
+#, php-format
+msgid "I checked, it works with version %s"
+msgstr "Sprawdziłem, działa z wersją %s"
+
+#. translators: %s: number of failed logins
+#: kontrolki-bezpieczenstwa.php:4155
+#, php-format
+msgid "%s failed login"
+msgid_plural "%s failed logins"
+msgstr[0] "%s nieudane logowanie"
+msgstr[1] "%s nieudane logowania"
+msgstr[2] "%s nieudanych logowań"
+
+#. translators: %s: number of IP addresses
+#: kontrolki-bezpieczenstwa.php:4156
+#, php-format
+msgid "from %s IP address"
+msgid_plural "from %s IP addresses"
+msgstr[0] "z %s adresu IP"
+msgstr[1] "z %s adresów IP"
+msgstr[2] "z %s adresów IP"
+
+#. translators: %1$s: e.g. “120 failed logins”, %2$s: e.g. “from 14 IP addresses”
+#: kontrolki-bezpieczenstwa.php:4157
+#, php-format
+msgid "Background noise (no light): %1$s %2$s, without a later successful login. These are usually bots."
+msgstr "Szum tła (bez lampki): %1$s %2$s, bez późniejszego udanego logowania. To zwykle boty."
+
+#. translators: %d: number of log entries
+#: kontrolki-bezpieczenstwa.php:4160
+#, php-format
+msgid "There were very many failed logins – the last %d were analyzed."
+msgstr "Nieudanych logowań było bardzo dużo – przeanalizowano ostatnie %d."
+
+#: kontrolki-bezpieczenstwa.php:4188
+msgid "Copy summary"
+msgstr "Kopiuj podsumowanie"
+
+#: kontrolki-bezpieczenstwa.php:4189
+msgid "Copy all details"
+msgstr "Kopiuj wszystkie szczegóły"
+
+#. translators: %d: number of lights
+#: kontrolki-bezpieczenstwa.php:4192
+#, php-format
+msgid "Mark %d light as reviewed?"
+msgid_plural "Mark all %d lights as reviewed?"
+msgstr[0] "Oznaczyć %d lampkę jako sprawdzoną?"
+msgstr[1] "Oznaczyć wszystkie %d lampki jako sprawdzone?"
+msgstr[2] "Oznaczyć wszystkie %d lampek jako sprawdzone?"
+
+#: kontrolki-bezpieczenstwa.php:4198
+msgid "Mark all as reviewed"
+msgstr "Oznacz wszystkie jako sprawdzone"
+
+#. translators: %d: number of lights
+#: kontrolki-bezpieczenstwa.php:4202
+#, php-format
+msgid "All lights with details (%d) – to copy and send"
+msgstr "Wszystkie lampki ze szczegółami (%d) – do skopiowania i wysłania"
+
+#: kontrolki-bezpieczenstwa.php:4203
+msgid "Showing only:"
+msgstr "Pokazuję tylko:"
+
+#: kontrolki-bezpieczenstwa.php:4203
+msgid "show all"
+msgstr "pokaż wszystkie"
+
+#: kontrolki-bezpieczenstwa.php:4211
+msgid "Select for marking"
+msgstr "Zaznacz do oznaczenia"
+
+#. translators: %s: time span, e.g. 2 hours
+#: kontrolki-bezpieczenstwa.php:4213
+#, php-format
+msgid "%s ago"
+msgstr "%s temu"
+
+#: kontrolki-bezpieczenstwa.php:4218
+msgid "User:"
+msgstr "Użytkownik:"
+
+#: kontrolki-bezpieczenstwa.php:4221
+msgid "Entry ID:"
+msgstr "ID wpisu:"
+
+#: kontrolki-bezpieczenstwa.php:4225
+msgid "Copy"
+msgstr "Kopiuj"
+
+#. translators: %1$d: first light shown, %2$d: last light shown, %3$d: all lights
+#: kontrolki-bezpieczenstwa.php:4232
+#, php-format
+msgid "Showing %1$d–%2$d of %3$d."
+msgstr "Pokazano %1$d–%2$d z %3$d."
+
+#: kontrolki-bezpieczenstwa.php:4234
+msgid "← Previous"
+msgstr "← Poprzednie"
+
+#: kontrolki-bezpieczenstwa.php:4237
+msgid "Next →"
+msgstr "Następne →"
+
+#: kontrolki-bezpieczenstwa.php:4249
+msgid "How the lights work"
+msgstr "Jak działają lampki"
+
+#: kontrolki-bezpieczenstwa.php:4250
+msgid "Red:"
+msgstr "Czerwona:"
+
+#. translators: %d: number of failed attempts from the settings
+#: kontrolki-bezpieczenstwa.php:4250
+#, php-format
+msgid "an event to which WP Activity Log gave critical severity (e.g. a new user, a role change, installing a plugin or theme, a change of the site address), or a successful login from an IP address that earlier had at least %d failed attempt."
+msgid_plural "an event to which WP Activity Log gave critical severity (e.g. a new user, a role change, installing a plugin or theme, a change of the site address), or a successful login from an IP address that earlier had at least %d failed attempts."
+msgstr[0] "zdarzenie, któremu WP Activity Log nadał wagę krytyczną (np. nowy użytkownik, zmiana roli, instalacja wtyczki lub motywu, zmiana adresu strony), albo udane logowanie z adresu IP, z którego wcześniej było co najmniej %d nieudanych prób."
+msgstr[1] "zdarzenie, któremu WP Activity Log nadał wagę krytyczną (np. nowy użytkownik, zmiana roli, instalacja wtyczki lub motywu, zmiana adresu strony), albo udane logowanie z adresu IP, z którego wcześniej było co najmniej %d nieudanych prób."
+msgstr[2] "zdarzenie, któremu WP Activity Log nadał wagę krytyczną (np. nowy użytkownik, zmiana roli, instalacja wtyczki lub motywu, zmiana adresu strony), albo udane logowanie z adresu IP, z którego wcześniej było co najmniej %d nieudanych prób."
+
+#: kontrolki-bezpieczenstwa.php:4251
+msgid "Yellow:"
+msgstr "Żółta:"
+
+#. translators: %1$d: number of failed logins (at least 2), %2$d: number of days (at least 7)
+#: kontrolki-bezpieczenstwa.php:4251
+#, php-format
+msgid "an event with high severity (e.g. editing plugin or theme files, activating or deactivating a plugin, a password change), at least %1$d failed logins to an existing account from one IP, or an administrator login from an IP address that was not in the logs for %2$d days."
+msgstr "zdarzenie o wadze wysokiej (np. edycja plików wtyczki lub motywu, włączenie lub wyłączenie wtyczki, zmiana hasła), co najmniej %1$d nieudanych logowań na istniejące konto z jednego IP albo logowanie administratora z adresu IP, którego nie było w logach przez %2$d dni."
+
+#: kontrolki-bezpieczenstwa.php:4252
+msgid "You can also tick the boxes next to matters or single lights one by one and mark all the ticked ones at once with the button at the bottom of the screen."
+msgstr "Możesz też zaznaczać po kolei pola przy sprawach lub pojedynczych lampkach i oznaczyć wszystkie zaznaczone naraz przyciskiem na dole ekranu."
+
+#. translators: %s: the “Mark as reviewed” button label
+#: kontrolki-bezpieczenstwa.php:4253
+#, php-format
+msgid "If you changed something yourself, click %s. With failed logins the light comes on again only when new attempts come from that IP."
+msgstr "Jeśli to ty coś zmieniałeś, kliknij %s. Przy nieudanych logowaniach lampka zapali się znowu tylko wtedy, gdy z tego IP przyjdą nowe próby."
+
+#: kontrolki-bezpieczenstwa.php:4254
+msgid "(every hour): administrator accounts read straight from the database (including those hidden in the dashboard), roles with administrative capabilities, important settings changed in the database without a trace in the logs (a typical result of SQL injection), suspicious code in posts, comments and options, new tables, database account privileges and Wordfence data. The first time it will show accounts and code to confirm once."
+msgstr "(co godzinę): konta administratorów czytane prosto z bazy (także ukryte w panelu), role z uprawnieniami administracyjnymi, ważne ustawienia zmienione w bazie bez śladu w logach (typowy skutek wstrzyknięcia SQL), podejrzany kod we wpisach, komentarzach i opcjach, nowe tabele, uprawnienia konta bazy oraz dane Wordfence. Za pierwszym razem pokaże konta i kod do jednorazowego potwierdzenia."
+
+#: kontrolki-bezpieczenstwa.php:4255
+msgid "Traces of known attacks:"
+msgstr "Ślady znanych ataków:"
+
+#: kontrolki-bezpieczenstwa.php:4255
+msgid "application passwords read straight from the database (including those created by a script, which WP Activity Log does not record), accounts with names like “firstname.lastname27@…” and files in wp-content/mu-plugins and drop-ins – this is what the attack on customers of a Polish hosting company looked like in December 2026."
+msgstr "hasła aplikacji czytane prosto z bazy (także utworzone skryptem, których nie zapisuje WP Activity Log), konta o nazwach w rodzaju „imie.nazwisko27@…” oraz pliki w wp-content/mu-plugins i drop-iny – tak wyglądał atak na klientów jednego z polskich hostingów w grudniu 2026."
+
+#: kontrolki-bezpieczenstwa.php:4256
+msgid "(if you connect it): results of scanning the site from the outside from moje.cert.pl – high reports as red lights, medium ones and password leaks as yellow. The plugin fetches them every 6 hours, read-only, with the token saved in the wp-config.php file."
+msgstr "(jeśli połączysz): wyniki skanowania strony z zewnątrz z moje.cert.pl – wysokie zgłoszenia jako czerwone lampki, średnie i wycieki haseł jako żółte. Kontrolki pobierają je co 6 godzin, tylko do odczytu, z tokenem zapisanym w pliku wp-config.php."
+
+#: kontrolki-bezpieczenstwa.php:4257
+msgid "The plugin only reads logs, the database and files – it does not change anything in them."
+msgstr "Kontrolki tylko czytają logi, bazę i pliki – niczego w nich nie zmieniają."
+
+#: kontrolki-bezpieczenstwa.php:4260
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: kontrolki-bezpieczenstwa.php:4264
+msgid "E-mail for notifications"
+msgstr "E-mail do powiadomień"
+
+#: kontrolki-bezpieczenstwa.php:4264
+msgid "Every hour the plugin checks the logs and sends an e-mail when a new red light comes on. Leave empty to turn e-mails off."
+msgstr "Co godzinę wtyczka sprawdza logi i wysyła maila, gdy zapali się nowa czerwona lampka. Zostaw puste, żeby wyłączyć maile."
+
+#: kontrolki-bezpieczenstwa.php:4265
+msgid "Yellow lights in e-mails"
+msgstr "Żółte lampki w mailu"
+
+#: kontrolki-bezpieczenstwa.php:4265
+msgid "Send e-mails for yellow lights too"
+msgstr "Wysyłaj maile także dla żółtych lampek"
+
+#: kontrolki-bezpieczenstwa.php:4266
+msgid "Details in e-mails"
+msgstr "Szczegóły w mailach"
+
+#: kontrolki-bezpieczenstwa.php:4266
+msgid "Put the full details of each light in the e-mail"
+msgstr "Dołączaj do maila pełne szczegóły każdej lampki"
+
+#: kontrolki-bezpieczenstwa.php:4266
+msgid "Off: the e-mail says only what lit up and when, with a link to the plugin page. Details (IP addresses, account names, code fragments) pass through mail servers and stay in mailboxes – turn them on only if that is all right for you."
+msgstr "Wyłączone: mail mówi tylko, co się zapaliło i kiedy, z linkiem do strony wtyczki. Szczegóły (adresy IP, nazwy kont, fragmenty kodu) przechodzą przez serwery pocztowe i zostają w skrzynkach – włącz je tylko wtedy, gdy ci to nie przeszkadza."
+
+#: kontrolki-bezpieczenstwa.php:4267
+msgid "Analyzed period"
+msgstr "Analizowany okres"
+
+#: kontrolki-bezpieczenstwa.php:4267 kontrolki-bezpieczenstwa.php:4270
+msgctxt "after a number field"
+msgid "days"
+msgstr "dni"
+
+#: kontrolki-bezpieczenstwa.php:4268
+msgid "Yellow for failed logins"
+msgstr "Żółta przy nieudanych logowaniach"
+
+#: kontrolki-bezpieczenstwa.php:4268
+msgid "attempts on an existing account from one IP"
+msgstr "prób na istniejące konto z jednego IP"
+
+#: kontrolki-bezpieczenstwa.php:4269
+msgid "Red for a successful login"
+msgstr "Czerwona przy udanym logowaniu"
+
+#: kontrolki-bezpieczenstwa.php:4269
+msgid "failed attempts earlier from the same IP"
+msgstr "nieudanych prób wcześniej z tego samego IP"
+
+#: kontrolki-bezpieczenstwa.php:4270
+msgid "New administrator IP address"
+msgstr "Nowy adres IP administratora"
+
+#: kontrolki-bezpieczenstwa.php:4270
+msgid "not in the logs for"
+msgstr "nieobecny w logach przez"
+
+#: kontrolki-bezpieczenstwa.php:4272
+msgid "Fetch scan results and information about password leaks from moje.cert.pl"
+msgstr "Pobieraj wyniki skanowania i informacje o wyciekach haseł z moje.cert.pl"
+
+#: kontrolki-bezpieczenstwa.php:4273
+msgid "API token:"
+msgstr "Token API:"
+
+#. translators: %s: the last 4 characters of the token
+#: kontrolki-bezpieczenstwa.php:4275
+#, php-format
+msgid "is in the wp-config.php file (ends with …%s)"
+msgstr "jest w pliku wp-config.php (kończy się na …%s)"
+
+#: kontrolki-bezpieczenstwa.php:4277
+msgid "is not in the wp-config.php file yet"
+msgstr "nie ma go jeszcze w pliku wp-config.php"
+
+#. translators: %s: the placeholder in the line of code below
+#: kontrolki-bezpieczenstwa.php:4280
+#, php-format
+msgid "You create the token in moje.cert.pl → Your API tokens. Add it to the wp-config.php file on the server, above the line “That’s all, stop editing”, in place of %s:"
+msgstr "Token utworzysz w moje.cert.pl → Twoje tokeny API. Dopisz go w pliku wp-config.php na serwerze, nad linijką „That’s all, stop editing” (po polsku: „To wszystko, zakończ edycję”), w miejsce %s:"
+
+#. translators: placeholder in a line of PHP code; letters, digits and hyphens only
+#: kontrolki-bezpieczenstwa.php:4281
+msgid "Line for the wp-config.php file"
+msgstr "Linijka do pliku wp-config.php"
+
+#: kontrolki-bezpieczenstwa.php:4282
+msgid "The token is deliberately not entered in the dashboard: it does not end up in the database or its backups, and someone who takes over an account in the dashboard will neither see it nor replace it (someone who can run code on the server can still read it)."
+msgstr "Tokenu celowo nie wpisuje się w panelu: nie trafia do bazy danych ani do jej kopii, a ktoś, kto przejmie konto w panelu, nie zobaczy go ani nie podmieni (kto może uruchamiać kod na serwerze, nadal może go odczytać)."
+
+#: kontrolki-bezpieczenstwa.php:4283
+msgid "Domain"
+msgstr "Domena"
+
+#: kontrolki-bezpieczenstwa.php:4283
+msgid "empty = the address of this site"
+msgstr "puste = adres tej strony"
+
+#: kontrolki-bezpieczenstwa.php:4284
+msgid "Organization ID"
+msgstr "Identyfikator organizacji"
+
+#: kontrolki-bezpieczenstwa.php:4284
+msgid "usually not needed – the plugin finds the organization by the domain itself"
+msgstr "zwykle niepotrzebny – wtyczka sama znajdzie organizację po domenie"
+
+#: kontrolki-bezpieczenstwa.php:4285
+msgid "The plugin connects only to moje.cert.pl, read-only: every 6 hours (after a failed attempt – after 2 hours), when the CERT settings are saved and when you click “Fetch now”. It sends there only the token, the domain name and the organization ID. From leaks it takes only their number and date – never addresses or passwords."
+msgstr "Wtyczka łączy się tylko z moje.cert.pl, tylko do odczytu: co 6 godzin (po nieudanej próbie – po 2 godzinach), po zapisaniu ustawień CERT i po kliknięciu „Pobierz teraz”. Wysyła tam tylko token, nazwę domeny i identyfikator organizacji. Z wycieków bierze tylko ich liczbę i datę – nigdy adresów ani haseł."
+
+#: kontrolki-bezpieczenstwa.php:4285
+msgid "moje.cert.pl terms"
+msgstr "Regulamin moje.cert.pl"
+
+#: kontrolki-bezpieczenstwa.php:4285
+msgid "privacy policy"
+msgstr "polityka prywatności"
+
+#: kontrolki-bezpieczenstwa.php:4288
+msgid "External monitor"
+msgstr "Monitor z zewnątrz"
+
+#: kontrolki-bezpieczenstwa.php:4288
+msgid "Turn on an address for an external monitor"
+msgstr "Włącz adres dla zewnętrznego monitora"
+
+#: kontrolki-bezpieczenstwa.php:4291
+msgid "Address for the monitor"
+msgstr "Adres dla monitora"
+
+#: kontrolki-bezpieczenstwa.php:4291
+msgid "Generate a new key"
+msgstr "Wygeneruj nowy klucz"
+
+#: kontrolki-bezpieczenstwa.php:4292
+msgid "The key is the end of the address. Generate a new one when the address has fallen into the wrong hands – the old one will then stop working, so the new address has to be pasted into the monitor. Turning the monitor off deletes the key; turning it on again creates a new address."
+msgstr "Klucz to końcówka adresu. Nowy wygeneruj, gdy adres trafił w niepowołane ręce – stary przestanie wtedy działać, więc nowy adres trzeba wkleić w monitorze. Wyłączenie monitora usuwa klucz; ponowne włączenie tworzy nowy adres."
+
+#. translators: %s: name of an HTTP header
+#: kontrolki-bezpieczenstwa.php:4293
+#, php-format
+msgid "If your monitor can send its own headers, you can give the key in the %s header instead of the address – then it does not end up in server logs."
+msgstr "Jeśli twój monitor potrafi wysyłać własne nagłówki, możesz podać klucz w nagłówku %s zamiast w adresie – wtedy nie trafia do logów serwera."
+
+#. translators: %1$s: the OK keyword, %2$s: the alarm keyword
+#: kontrolki-bezpieczenstwa.php:4294
+#, php-format
+msgid "Word to check: %1$s. The address responds %2$s when a red light is on, when the check itself failed or is out of date, when the site is not on HTTPS, and when the Wordfence firewall is off."
+msgstr "Słowo do sprawdzania: %1$s. Adres odpowiada %2$s, gdy świeci czerwona lampka, gdy samo sprawdzanie się nie udało albo jest nieaktualne, gdy strona nie działa na HTTPS i gdy zapora Wordfence jest wyłączona."
+
+#. translators: %s: the OK keyword
+#: kontrolki-bezpieczenstwa.php:4296
+#, php-format
+msgid "For detecting that the plugin was deactivated or deleted, or that the site stopped working – a deactivated plugin cannot notify anyone by itself then. In a free monitor (e.g. UptimeRobot) add a monitor of the “Keyword” type, paste the address and the word %s, with a notification when the word is missing. Only the people you give the address to know it – do not publish it."
+msgstr "Do wykrywania, że wtyczka została wyłączona lub usunięta, albo strona przestała działać – wtedy wyłączona wtyczka sama już nikogo nie zawiadomi. W darmowym monitorze (np. UptimeRobot) dodaj monitor typu „Keyword”, wklej adres i słowo %s, z powiadomieniem, gdy słowa nie ma. Adres zna tylko ten, komu go dasz – nie publikuj go."
+
+#: kontrolki-bezpieczenstwa.php:4297
+msgid "Save settings"
+msgstr "Zapisz ustawienia"
+
+#: kontrolki-bezpieczenstwa.php:4299
+msgid "The old address will stop working – you will need to paste the new one into the monitor. Continue?"
+msgstr "Stary adres przestanie działać – trzeba będzie wkleić nowy w monitorze. Kontynuować?"
+
+#: kontrolki-bezpieczenstwa.php:4306
+msgid "Send a test e-mail"
+msgstr "Wyślij testowy e-mail"
+
+#: kontrolki-bezpieczenstwa.php:4306
+msgid "Check whether e-mails from this site arrive at all."
+msgstr "Sprawdź, czy maile z tej strony w ogóle dochodzą."
+
+#. translators: %1$s: plugin version, %2$s: WP Activity Log version, %3$s: tested version, %4$s: date and time
+#: kontrolki-bezpieczenstwa.php:4308
+#, php-format
+msgid "Plugin %1$s · WP Activity Log %2$s (tested with %3$s) · as of %4$s"
+msgstr "Wtyczka %1$s · WP Activity Log %2$s (testowano z %3$s) · stan z %4$s"
+
+#: kontrolki-bezpieczenstwa.php:4314
+msgid "Mark selected as reviewed"
+msgstr "Oznacz zaznaczone jako sprawdzone"
+
+#: kontrolki-bezpieczenstwa.php:4315
+msgid "unselect all"
+msgstr "odznacz wszystkie"
+
+#. translators: %1$s: folder name, %2$s: link to the Plugins page
+#: kontrolki-bezpieczenstwa.php:4344
+#, php-format
+msgid "there is also a second copy of this plugin on the site (folder %1$s), usually from before the name change. Settings, the “Reviewed” history and the monitor key are shared and will stay – you can safely deactivate and delete the old copy on the %2$s page."
+msgstr "na stronie jest też druga kopia tej wtyczki (folder %1$s), zwykle sprzed zmiany nazwy. Ustawienia, historia „Sprawdzone” i klucz monitora są wspólne i zostaną – starą kopię możesz bezpiecznie wyłączyć i usunąć na stronie %2$s."
+
+#: kontrolki-bezpieczenstwa.php:4344 kontrolki-bezpieczenstwa.php:4348
+msgid "Plugins"
+msgstr "Wtyczki"
+
+#. translators: %1$s: name of the old plugin, %2$s: link to the Plugins page
+#: kontrolki-bezpieczenstwa.php:4348
+#, php-format
+msgid "the previous version of this plugin (“%1$s”) is still active. Settings and the “Reviewed” history have already been moved – deactivate and delete it on the %2$s page. This notice will disappear by itself."
+msgstr "poprzednia wersja tej wtyczki („%1$s”) jest nadal włączona. Ustawienia i historia „Sprawdzone” są już przeniesione – wyłącz ją i usuń na stronie %2$s. Ten komunikat zniknie sam."
+
+#: kontrolki-bezpieczenstwa.php:4354
+msgid "Marked as reviewed."
+msgstr "Oznaczono jako sprawdzone."
+
+#: kontrolki-bezpieczenstwa.php:4355
+msgid "Marked as reviewed. Some lights changed or went off after the page was opened – they were not marked; check them again."
+msgstr "Oznaczono jako sprawdzone. Niektóre lampki zmieniły się albo zgasły po otwarciu strony – nie zostały oznaczone; sprawdź je jeszcze raz."
+
+#: kontrolki-bezpieczenstwa.php:4356
+msgid "Settings saved."
+msgstr "Zapisano ustawienia Kontrolek."
+
+#: kontrolki-bezpieczenstwa.php:4357
+msgid "New key ready. Copy the new address from the settings and paste it into the monitor – the old one no longer works."
+msgstr "Nowy klucz gotowy. Skopiuj nowy adres z ustawień i wklej go w monitorze – stary już nie działa."
+
+#: kontrolki-bezpieczenstwa.php:4358
+msgid "Remembered that the lights work with this version of WP Activity Log."
+msgstr "Zapamiętano, że lampki działają z tą wersją WP Activity Log."
+
+#: kontrolki-bezpieczenstwa.php:4359
+msgid "The test e-mail was handed over for sending. Check your inbox (and the spam folder)."
+msgstr "Testowy e-mail został przekazany do wysłania. Sprawdź skrzynkę (i folder spam)."
+
+#: kontrolki-bezpieczenstwa.php:4360
+msgid "Database checked."
+msgstr "Baza danych sprawdzona."
+
+#: kontrolki-bezpieczenstwa.php:4361
+msgid "The connection with moje.cert.pl works – data fetched. The results are in the “CERT Polska” section below."
+msgstr "Połączenie z moje.cert.pl działa – dane pobrane. Wyniki są w sekcji „CERT Polska” niżej."
+
+#: kontrolki-bezpieczenstwa.php:4362
+msgid "Could not fetch data from moje.cert.pl. What went wrong – at the top of the page and in the “CERT Polska” section."
+msgstr "Nie udało się pobrać danych z moje.cert.pl. Co poszło nie tak – na górze strony i w sekcji „CERT Polska”."
+
+#: kontrolki-bezpieczenstwa.php:4363
+msgid "Could not send the test e-mail. Check the address in the settings or the mail configuration on the server (e.g. with an SMTP plugin)."
+msgstr "Nie udało się wysłać testowego e-maila. Sprawdź adres w ustawieniach albo konfigurację poczty na serwerze (np. wtyczką SMTP)."
+
+#: kontrolki-bezpieczenstwa.php:4377
+msgid "You do not have permission to do this."
+msgstr "Brak uprawnień."
+
+#. translators: %s: site name
+#: kontrolki-bezpieczenstwa.php:4462
+#, php-format
+msgid "[%s] Security indicators: the notification address was changed"
+msgstr "[%s] Kontrolki bezpieczeństwa: zmieniono adres do powiadomień"
+
+#. translators: %1$s: user login, %2$s: date and time
+#: kontrolki-bezpieczenstwa.php:4466
+#, php-format
+msgid "The address for notifications from the Security indicators plugin was changed by %1$s on %2$s."
+msgstr "Adres do powiadomień z wtyczki Kontrolki bezpieczeństwa zmienił(a) %1$s dnia %2$s."
+
+#. translators: %s: e-mail address
+#: kontrolki-bezpieczenstwa.php:4467
+#, php-format
+msgid "New address: %s"
+msgstr "Nowy adres: %s"
+
+#: kontrolki-bezpieczenstwa.php:4467
+msgid "E-mail notifications were turned off."
+msgstr "Powiadomienia mailowe zostały wyłączone."
+
+#: kontrolki-bezpieczenstwa.php:4469
+msgid "If it was not you or someone you trust, someone may have taken over an administrator account – check the site right away."
+msgstr "Jeśli to nie Ty ani nikt, komu ufasz, ktoś mógł przejąć konto administratora – od razu sprawdź stronę."
+
+#. translators: %s: site name
+#: kontrolki-bezpieczenstwa.php:4564
+#, php-format
+msgid "[%s] Security indicators – test"
+msgstr "[%s] Kontrolki bezpieczeństwa – test"
+
+#: kontrolki-bezpieczenstwa.php:4565
+msgid "This is a test message from the Security indicators plugin."
+msgstr "To jest testowa wiadomość z wtyczki Kontrolki bezpieczeństwa."
+
+#: kontrolki-bezpieczenstwa.php:4565
+msgid "If you can see it, notifications about red lights will arrive too."
+msgstr "Jeśli ją widzisz, powiadomienia o czerwonych lampkach też dojdą."
+
+#. translators: %1$s: site name, %2$s: “Red light” or “Yellow light”, %3$d: number of lights
+#: kontrolki-bezpieczenstwa.php:4625
+#, php-format
+msgid "[%1$s] %2$s: %3$d to check"
+msgstr "[%1$s] %2$s: %3$d do sprawdzenia"
+
+#: kontrolki-bezpieczenstwa.php:4625
+msgid "Red light"
+msgstr "Czerwona lampka"
+
+#: kontrolki-bezpieczenstwa.php:4625
+msgid "Yellow light"
+msgstr "Żółta lampka"
+
+#. translators: %s: site name
+#: kontrolki-bezpieczenstwa.php:4626
+#, php-format
+msgid "[%s] Security indicators need attention"
+msgstr "[%s] Kontrolki bezpieczeństwa wymagają uwagi"
+
+#. translators: %s: one-sentence summary
+#: kontrolki-bezpieczenstwa.php:4630
+#, php-format
+msgid "In short: %s"
+msgstr "Krótko: %s"
+
+#: kontrolki-bezpieczenstwa.php:4633
+msgid "PROBLEM WITH THE LIGHTS:"
+msgstr "PROBLEM Z LAMPKAMI:"
+
+#: kontrolki-bezpieczenstwa.php:4633
+msgid "NOTE:"
+msgstr "UWAGA:"
+
+#. translators: %d: number of lights
+#: kontrolki-bezpieczenstwa.php:4651
+#, php-format
+msgid "…and %d more on the plugin page."
+msgstr "…i %d więcej na stronie Kontrolek."
+
+#: kontrolki-bezpieczenstwa.php:4654
+msgid "All lights, in short:"
+msgstr "Wszystkie lampki, w skrócie:"
+
+#. translators: %s: URL
+#: kontrolki-bezpieczenstwa.php:4658
+#, php-format
+msgid "Details and marking as reviewed: %s"
+msgstr "Szczegóły i oznaczanie jako sprawdzone: %s"
+
+#: kontrolki-bezpieczenstwa.php:4660
+msgid "The e-mail deliberately contains no details (IP addresses, account names, code fragments). They can be turned on in the plugin settings."
+msgstr "Mail celowo nie zawiera szczegółów (adresów IP, nazw kont, fragmentów kodu). Można je włączyć w ustawieniach wtyczki."
+
+#: kontrolki-bezpieczenstwa.php:4696
+msgid "details on the plugin page"
+msgstr "szczegóły na stronie Kontrolek"
+
+#. translators: %d: number of selected lights
+#: assets/kontrolki.js:33
+#, js-format
+msgid "Selected: %d light"
+msgid_plural "Selected: %d lights"
+msgstr[0] "Zaznaczone: %d lampka"
+msgstr[1] "Zaznaczone: %d lampki"
+msgstr[2] "Zaznaczone: %d lampek"
+
+#. translators: %d: number of selected lights
+#: assets/kontrolki.js:55
+#, js-format
+msgid "Mark %d selected light as reviewed?"
+msgid_plural "Mark %d selected lights as reviewed?"
+msgstr[0] "Oznaczyć %d zaznaczoną lampkę jako sprawdzoną?"
+msgstr[1] "Oznaczyć %d zaznaczone jako sprawdzone?"
+msgstr[2] "Oznaczyć %d zaznaczonych jako sprawdzone?"
+
+#: assets/kontrolki.js:80
+msgid "Copied ✓"
+msgstr "Skopiowano ✓"
+
+#: assets/kontrolki.js:86
+msgid "Could not copy. Expand “Details” and select the text manually."
+msgstr "Nie udało się skopiować. Rozwiń „Szczegóły” i zaznacz tekst ręcznie."
