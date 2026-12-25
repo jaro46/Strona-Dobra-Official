@@ -8,11 +8,13 @@ Kod jest otwarty. Możesz go przeglądać, używać i zmieniać na zasadach lice
 
 | Projekt | Co to jest | Stan |
 |---|---|---|
-| **Kontrolki bezpieczeństwa** | Wtyczka do WordPressa, która zapala na kokpicie czerwone i żółte lampki, gdy na stronie zmieni się coś ważnego dla bezpieczeństwa | Zgłoszona do katalogu wtyczek WordPress.org |
+| [**Kontrolki bezpieczeństwa**](strona-dobra-kontrolki-bezpieczenstwa) | Wtyczka do WordPressa, która zapala na kokpicie czerwone i żółte lampki, gdy na stronie zmieni się coś ważnego dla bezpieczeństwa | Wersja 1.8.0, zgłoszona do katalogu wtyczek WordPress.org |
 
 Każda aplikacja ma w tym repozytorium własny folder i własny opis.
 
 ### Kontrolki bezpieczeństwa
+
+![Kontrolki bezpieczeństwa: lampki ostrzegawcze dla WordPressa, opisane prostym językiem](strona-dobra-kontrolki-bezpieczenstwa/.wordpress-org/banner-1544x500-pl_PL.png)
 
 Po włamaniu na stronę WordPress zwykle niczego od razu nie widać. Włamywacz po cichu zakłada sobie konto administratora, dodaje hasło aplikacji albo podrzuca plik, który WordPress uruchamia sam. Strona działa jak dawniej, a ktoś obcy ma do niej klucze.
 
@@ -36,6 +38,8 @@ Każda lampka ma opis prostym językiem: co się stało, kiedy, kogo dotyczy i c
 Jeśli na stronie są **WP Activity Log** albo **Wordfence**, Kontrolki pokazują też logowania z nowych adresów, zmiany ról, wtyczek i motywów oraz problemy znalezione przez skaner. Organizacje zarejestrowane w [moje.cert.pl](https://moje.cert.pl/) mogą też zobaczyć wyniki skanów CERT Polska. To połączenie jest domyślnie wyłączone.
 
 Wtyczka jest po angielsku i ma polskie tłumaczenie. Wymaga WordPressa 6.5 lub nowszego i PHP 7.4 lub nowszego.
+
+Kod i pełny opis są w folderze [`strona-dobra-kontrolki-bezpieczenstwa`](strona-dobra-kontrolki-bezpieczenstwa).
 
 ## Jak piszemy nasze aplikacje
 
