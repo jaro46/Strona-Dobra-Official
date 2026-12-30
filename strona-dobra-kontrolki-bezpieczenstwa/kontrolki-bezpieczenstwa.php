@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Strona Dobra – Kontrolki bezpieczeństwa
- * Description:       Red and yellow lights when something important for security happens on the site: new administrator accounts, application passwords, auto-loaded files, suspicious code in the database, plus WP Activity Log events, Wordfence data and moje.cert.pl scan results (if available). Dashboard widget, details, copying and e-mails. English and Polish interface.
- * Version:           1.8.0
+ * Description:       Red and yellow lights when something important for security happens on the site: new administrator accounts, application passwords, auto-loaded files, suspicious code in the database, plus WP Activity Log events, Wordfence data and moje.cert.pl scan results (if available). Dashboard widget, details, copying and e-mails.
+ * Version:           1.8.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -35,8 +35,8 @@ if ( class_exists( 'Kontrolki_Bezpieczenstwa', false ) && ( new ReflectionClass(
 	add_action(
 		'admin_notices',
 		static function () {
-			if ( current_user_can( 'manage_options' ) ) {
-				load_plugin_textdomain( 'strona-dobra-kontrolki-bezpieczenstwa', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+			// Only on the Plugins screen, where it can be acted on.
+			if ( current_user_can( 'manage_options' ) && 'plugins.php' === ( isset( $GLOBALS['pagenow'] ) ? $GLOBALS['pagenow'] : '' ) ) {
 				echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Security indicators:', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</strong> ' . wp_kses_post( /* translators: %s: URL of the Plugins screen */ sprintf( __( 'two copies of this plugin are active, so only the older one runs. On the <a href="%s">Plugins</a> screen, deactivate the one without “Strona Dobra” in its name – the settings are shared and will stay.', 'strona-dobra-kontrolki-bezpieczenstwa' ), esc_url( admin_url( 'plugins.php' ) ) ) ) . '</p></div>';
 			}
 		}
@@ -46,7 +46,7 @@ if ( class_exists( 'Kontrolki_Bezpieczenstwa', false ) && ( new ReflectionClass(
 
 final class Kontrolki_Bezpieczenstwa {
 
-	const VERSION          = '1.8.0';
+	const VERSION          = '1.8.1';
 	const TESTED_WSAL      = '5.7.0';
 	const OPT_SETTINGS     = 'kontrolki_settings';
 	const OPT_STATE        = 'kontrolki_state';
@@ -97,7 +97,6 @@ final class Kontrolki_Bezpieczenstwa {
 	 * ------------------------------------------------------------------- */
 
 	public static function init() {
-		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 		if ( is_multisite() ) {
 			// Not supported yet: in a network the account tables and the WP Activity Log are shared by all sites,
 			// so the administrator of one site could see data of other sites. The plugin does nothing there.
@@ -128,7 +127,9 @@ final class Kontrolki_Bezpieczenstwa {
 
 	/** Multisite: only this notice, for network administrators. */
 	public static function multisite_notice() {
-		if ( ! current_user_can( 'manage_network_options' ) ) {
+		global $pagenow;
+		// Only on the Plugins screen of the network or of a site, where the plugin can be deactivated.
+		if ( ! current_user_can( 'manage_network_options' ) || 'plugins.php' !== $pagenow ) {
 			return;
 		}
 		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Security indicators:', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</strong> ' . esc_html__( 'this plugin does not support WordPress Multisite yet, so on this network it does nothing – no checks, e-mails or monitor address. In a network the accounts and the WP Activity Log are shared by all sites, and the administrator of one site could see data of the others. Deactivate the plugin.', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</p></div>';
@@ -152,14 +153,6 @@ final class Kontrolki_Bezpieczenstwa {
 			$saved['email'] = (string) get_option( 'admin_email' );
 			update_option( self::OPT_SETTINGS, $saved, false );
 		}
-	}
-
-	/**
-	 * Polish translation shipped with the plugin (languages/). An official language pack from WordPress.org,
-	 * if installed, takes precedence – WordPress looks in wp-content/languages/plugins first.
-	 */
-	public static function load_textdomain() {
-		load_plugin_textdomain( 'strona-dobra-kontrolki-bezpieczenstwa', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 
 	/**
@@ -1133,6 +1126,32 @@ final class Kontrolki_Bezpieczenstwa {
 	}
 
 	/**
+	 * SQL code of a trigger, database job or routine, as it is shown in the details, copied and sent by e-mail.
+	 * Text in quotes and long hexadecimal values are hidden – a password or a key written into the code would sit there –
+	 * and so is everything else that looks like a secret (see redact()). Shortened to 600 characters.
+	 * $hidden is set to true when something was hidden.
+	 */
+	private static function sql_excerpt( $sql, &$hidden = null ) {
+		$sql  = (string) $sql;
+		$safe = (string) preg_replace_callback(
+			'/\'(?:[^\'\\\\]|\\\\.|\'\')*\'|"(?:[^"\\\\]|\\\\.|"")*"/s',
+			function ( $m ) {
+				return strlen( $m[0] ) > 2 ? $m[0][0] . '***' . $m[0][0] : $m[0]; // An empty '' stays as it is.
+			},
+			$sql
+		);
+		$safe   = (string) preg_replace( '/\b0x[0-9a-f]{8,}\b/i', '0x***', $safe );
+		$safe   = self::redact( $safe );
+		$hidden = $safe !== $sql;
+		$safe   = trim( (string) preg_replace( '/\s+/u', ' ', $safe ) );
+		return ( function_exists( 'mb_strlen' ) && mb_strlen( $safe ) > 600 ) ? mb_substr( $safe, 0, 600 ) . '…' : $safe;
+	}
+
+	private static function sql_note() {
+		return __( 'Text in quotes is hidden here (***), because it can contain a password or a key. The full code can be seen in a database tool such as phpMyAdmin.', 'strona-dobra-kontrolki-bezpieczenstwa' );
+	}
+
+	/**
 	 * Hides what looks like a password, key or token in a fragment that goes to the details, the clipboard or an e-mail:
 	 * values after words like "password", "token", "secret", "api_key", and long random-looking strings.
 	 */
@@ -1472,6 +1491,14 @@ final class Kontrolki_Bezpieczenstwa {
 			}
 			if ( ! empty( $complete[ $code ] ) && empty( $failed[ $code ] ) && empty( $present[ $acc ] ) ) {
 				unset( $state['db_accepted'][ $acc ] );
+			}
+		}
+
+		// Since 1.8.1 the code of triggers, jobs and routines is kept only with text in quotes hidden (the fingerprint
+		// stays the same). Accepted values saved by earlier versions may still hold the full code – hide it there too.
+		foreach ( (array) $state['db_accepted'] as $acc => $saved ) {
+			if ( is_array( $saved ) && isset( $saved['value'] ) && in_array( strtok( (string) $acc, '|' ), array( 'trigger', 'db_event', 'routine' ), true ) ) {
+				$state['db_accepted'][ $acc ]['value'] = self::sql_excerpt( $saved['value'] );
 			}
 		}
 
@@ -2334,51 +2361,79 @@ final class Kontrolki_Bezpieczenstwa {
 	 */
 	private static function scan_db_objects( array &$findings, array &$checks ) {
 		global $wpdb;
-		$short = function ( $text ) {
-			$text = trim( preg_replace( '/\s+/u', ' ', (string) $text ) );
-			return ( function_exists( 'mb_strlen' ) && mb_strlen( $text ) > 600 ) ? mb_substr( $text, 0, 600 ) . '…' : $text;
-		};
-
 		$triggers = $wpdb->get_results( 'SELECT TRIGGER_NAME, EVENT_MANIPULATION, EVENT_OBJECT_TABLE, ACTION_TIMING, ACTION_STATEMENT, DEFINER, CREATED FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE()', ARRAY_A );
 		foreach ( (array) $triggers as $r ) {
+			$head  = $r['EVENT_OBJECT_TABLE'] . ' ' . $r['ACTION_TIMING'] . ' ' . $r['EVENT_MANIPULATION'] . ' ';
+			$code  = self::sql_excerpt( $r['ACTION_STATEMENT'], $hidden );
+			$extra = array(
+				/* translators: %s: SQL statement */ sprintf( __( 'What it does: %s', 'strona-dobra-kontrolki-bezpieczenstwa' ), $code ),
+				$r['CREATED'] ? /* translators: %1$s: database user, %2$s: date */ sprintf( _x( 'Created by: %1$s, date: %2$s', 'trigger', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'], $r['CREATED'] ) : /* translators: %s: database user */ sprintf( _x( 'Created by: %s', 'trigger', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'] ),
+				__( 'WordPress and typical plugins do not use triggers. If you do not know where it came from, back up the database and remove it (DROP TRIGGER) – preferably together with your hosting company.', 'strona-dobra-kontrolki-bezpieczenstwa' ),
+			);
+			if ( $hidden ) {
+				array_splice( $extra, 1, 0, array( self::sql_note() ) );
+			}
 			$findings[] = self::finding(
 				'trigger',
 				$r['TRIGGER_NAME'],
-				$r['EVENT_OBJECT_TABLE'] . ' ' . $r['ACTION_TIMING'] . ' ' . $r['EVENT_MANIPULATION'] . ' ' . $r['ACTION_STATEMENT'],
+				$head . $code,
 				'red',
 				__( 'Trigger in the database', 'strona-dobra-kontrolki-bezpieczenstwa' ),
 				/* translators: %1$s: trigger name, %2$s: table, %3$s: BEFORE/AFTER, %4$s: INSERT/UPDATE/DELETE */ sprintf( __( 'Trigger “%1$s” on table %2$s (%3$s %4$s)', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['TRIGGER_NAME'], $r['EVENT_OBJECT_TABLE'], $r['ACTION_TIMING'], $r['EVENT_MANIPULATION'] ),
-				array(
-					/* translators: %s: SQL statement */ sprintf( __( 'What it does: %s', 'strona-dobra-kontrolki-bezpieczenstwa' ), $short( $r['ACTION_STATEMENT'] ) ),
-					$r['CREATED'] ? /* translators: %1$s: database user, %2$s: date */ sprintf( _x( 'Created by: %1$s, date: %2$s', 'trigger', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'], $r['CREATED'] ) : /* translators: %s: database user */ sprintf( _x( 'Created by: %s', 'trigger', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'] ),
-					__( 'WordPress and typical plugins do not use triggers. If you do not know where it came from, back up the database and remove it (DROP TRIGGER) – preferably together with your hosting company.', 'strona-dobra-kontrolki-bezpieczenstwa' ),
-				)
+				$extra,
+				0,
+				'db',
+				$head . $r['ACTION_STATEMENT'] // The fingerprint comes from the full code, so any change turns the light on again.
 			);
 		}
 
 		$events = $wpdb->get_results( 'SELECT EVENT_NAME, EVENT_DEFINITION, INTERVAL_VALUE, INTERVAL_FIELD, STATUS, DEFINER, CREATED FROM information_schema.EVENTS WHERE EVENT_SCHEMA = DATABASE()', ARRAY_A );
 		foreach ( (array) $events as $r ) {
+			$code  = self::sql_excerpt( $r['EVENT_DEFINITION'], $hidden );
+			$extra = array(
+				/* translators: %s: SQL statement */ sprintf( __( 'What it does: %s', 'strona-dobra-kontrolki-bezpieczenstwa' ), $code ),
+				$r['CREATED'] ? /* translators: %1$s: database user, %2$s: date */ sprintf( _x( 'Created by: %1$s, date: %2$s', 'database job', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'], $r['CREATED'] ) : /* translators: %s: database user */ sprintf( _x( 'Created by: %s', 'database job', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'] ),
+				__( 'WordPress does not use database jobs – WordPress jobs run through WP-Cron.', 'strona-dobra-kontrolki-bezpieczenstwa' ),
+			);
+			if ( $hidden ) {
+				array_splice( $extra, 1, 0, array( self::sql_note() ) );
+			}
 			$findings[] = self::finding(
 				'db_event',
 				$r['EVENT_NAME'],
-				$r['EVENT_DEFINITION'] . ' ' . $r['STATUS'],
+				$code . ' ' . $r['STATUS'],
 				'red',
 				__( 'Scheduled job in the database (EVENT)', 'strona-dobra-kontrolki-bezpieczenstwa' ),
 				$r['INTERVAL_VALUE'] ? /* translators: %1$s: event name, %2$s: status, %3$s: interval value, %4$s: interval unit */ sprintf( __( 'Database job “%1$s” (%2$s, every %3$s %4$s)', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['EVENT_NAME'], $r['STATUS'], $r['INTERVAL_VALUE'], $r['INTERVAL_FIELD'] ) : /* translators: %1$s: event name, %2$s: status */ sprintf( __( 'Database job “%1$s” (%2$s)', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['EVENT_NAME'], $r['STATUS'] ),
-				array( /* translators: %s: SQL statement */ sprintf( __( 'What it does: %s', 'strona-dobra-kontrolki-bezpieczenstwa' ), $short( $r['EVENT_DEFINITION'] ) ), $r['CREATED'] ? /* translators: %1$s: database user, %2$s: date */ sprintf( _x( 'Created by: %1$s, date: %2$s', 'database job', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'], $r['CREATED'] ) : /* translators: %s: database user */ sprintf( _x( 'Created by: %s', 'database job', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'] ), __( 'WordPress does not use database jobs – WordPress jobs run through WP-Cron.', 'strona-dobra-kontrolki-bezpieczenstwa' ) )
+				$extra,
+				0,
+				'db',
+				$r['EVENT_DEFINITION'] . ' ' . $r['STATUS']
 			);
 		}
 
 		$routines = $wpdb->get_results( 'SELECT ROUTINE_NAME, ROUTINE_TYPE, ROUTINE_DEFINITION, DEFINER, CREATED FROM information_schema.ROUTINES WHERE ROUTINE_SCHEMA = DATABASE()', ARRAY_A );
 		foreach ( (array) $routines as $r ) {
+			$code  = self::sql_excerpt( $r['ROUTINE_DEFINITION'], $hidden );
+			$extra = array(
+				/* translators: %s: SQL code */ sprintf( __( 'Body: %s', 'strona-dobra-kontrolki-bezpieczenstwa' ), $code ),
+				$r['CREATED'] ? /* translators: %1$s: database user, %2$s: date */ sprintf( _x( 'Created by: %1$s, date: %2$s', 'routine', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'], $r['CREATED'] ) : /* translators: %s: database user */ sprintf( _x( 'Created by: %s', 'routine', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'] ),
+				__( 'WordPress does not need it. If it does not come from a plugin or hosting you know, it is worth checking where it came from.', 'strona-dobra-kontrolki-bezpieczenstwa' ),
+			);
+			if ( $hidden ) {
+				array_splice( $extra, 1, 0, array( self::sql_note() ) );
+			}
 			$findings[] = self::finding(
 				'routine',
 				$r['ROUTINE_NAME'],
-				$r['ROUTINE_TYPE'] . ' ' . $r['ROUTINE_DEFINITION'],
+				$r['ROUTINE_TYPE'] . ' ' . $code,
 				'yellow',
 				__( 'Procedure or function stored in the database', 'strona-dobra-kontrolki-bezpieczenstwa' ),
 				'FUNCTION' === strtoupper( (string) $r['ROUTINE_TYPE'] ) ? /* translators: %s: function name */ sprintf( __( 'Function “%s”', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['ROUTINE_NAME'] ) : /* translators: %s: procedure name */ sprintf( __( 'Procedure “%s”', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['ROUTINE_NAME'] ),
-				array( /* translators: %s: SQL code */ sprintf( __( 'Body: %s', 'strona-dobra-kontrolki-bezpieczenstwa' ), $short( $r['ROUTINE_DEFINITION'] ) ), $r['CREATED'] ? /* translators: %1$s: database user, %2$s: date */ sprintf( _x( 'Created by: %1$s, date: %2$s', 'routine', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'], $r['CREATED'] ) : /* translators: %s: database user */ sprintf( _x( 'Created by: %s', 'routine', 'strona-dobra-kontrolki-bezpieczenstwa' ), $r['DEFINER'] ), __( 'WordPress does not need it. If it does not come from a plugin or hosting you know, it is worth checking where it came from.', 'strona-dobra-kontrolki-bezpieczenstwa' ) )
+				$extra,
+				0,
+				'db',
+				$r['ROUTINE_TYPE'] . ' ' . $r['ROUTINE_DEFINITION']
 			);
 		}
 
@@ -3926,7 +3981,7 @@ final class Kontrolki_Bezpieczenstwa {
 
 	public static function dashboard_setup() {
 		if ( current_user_can( self::CAP ) ) {
-			wp_add_dashboard_widget( 'kontrolki_widget', __( 'Security indicators', 'strona-dobra-kontrolki-bezpieczenstwa' ), array( __CLASS__, 'render_widget' ), null, null, 'normal', 'high' );
+			wp_add_dashboard_widget( 'kontrolki_widget', __( 'Security indicators', 'strona-dobra-kontrolki-bezpieczenstwa' ), array( __CLASS__, 'render_widget' ) );
 		}
 	}
 
@@ -4333,7 +4388,7 @@ final class Kontrolki_Bezpieczenstwa {
 	private static function print_assets() {
 		wp_enqueue_style( 'kontrolki-bezpieczenstwa', plugins_url( 'assets/kontrolki.css', __FILE__ ), array(), self::VERSION );
 		wp_enqueue_script( 'kontrolki-bezpieczenstwa', plugins_url( 'assets/kontrolki.js', __FILE__ ), array( 'wp-i18n' ), self::VERSION, true );
-		wp_set_script_translations( 'kontrolki-bezpieczenstwa', 'strona-dobra-kontrolki-bezpieczenstwa', plugin_dir_path( __FILE__ ) . 'languages' );
+		wp_set_script_translations( 'kontrolki-bezpieczenstwa', 'strona-dobra-kontrolki-bezpieczenstwa' );
 	}
 
 	public static function admin_notices() {
@@ -4344,7 +4399,8 @@ final class Kontrolki_Bezpieczenstwa {
 				echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'Security indicators:', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</strong> ' . wp_kses_post( /* translators: %1$s: folder name, %2$s: link to the Plugins page */ sprintf( esc_html__( 'there is also a second copy of this plugin on the site (folder %1$s), usually from before the name change. Settings, the “Reviewed” history and the monitor key are shared and will stay – you can safely deactivate and delete the old copy on the %2$s page.', 'strona-dobra-kontrolki-bezpieczenstwa' ), '<code>' . esc_html( dirname( $other ) ) . '</code>', '<a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Plugins', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</a>' ) ) . '</p></div>';
 			}
 		}
-		if ( class_exists( 'WSAL_Lampki' ) && current_user_can( self::CAP ) ) {
+		$own_page = isset( $_GET['page'] ) && self::PAGE_SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( class_exists( 'WSAL_Lampki' ) && current_user_can( self::CAP ) && ( 'plugins.php' === $pagenow || $own_page ) ) {
 			echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Security indicators:', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</strong> ' . wp_kses_post( /* translators: %1$s: name of the old plugin, %2$s: link to the Plugins page */ sprintf( esc_html__( 'the previous version of this plugin (“%1$s”) is still active. Settings and the “Reviewed” history have already been moved – deactivate and delete it on the %2$s page. This notice will disappear by itself.', 'strona-dobra-kontrolki-bezpieczenstwa' ), 'Lampki bezpieczeństwa dla WP Activity Log', '<a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Plugins', 'strona-dobra-kontrolki-bezpieczenstwa' ) . '</a>' ) ) . '</p></div>';
 		}
 		if ( empty( $_GET['kontrolki_msg'] ) || ! current_user_can( self::CAP ) ) { // phpcs:ignore WordPress.Security.NonceVerification

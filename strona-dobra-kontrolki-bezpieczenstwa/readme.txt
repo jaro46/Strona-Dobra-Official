@@ -4,11 +4,11 @@ Tags: security, application passwords, activity log, malware, admin
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A plain-language security dashboard with red and yellow warning lights for the quiet changes an attacker leaves behind. English and Polish.
+A plain-language security dashboard with red and yellow warning lights for the quiet changes an attacker leaves behind.
 
 == Description ==
 
@@ -20,7 +20,7 @@ A plain-language security dashboard with red and yellow warning lights for the q
 
 Every light comes with a plain-language explanation: what happened, when, who it concerns and what to do next. Lights are grouped into topics (for example "Administrator accounts", "Application passwords"), most important first. You can mark them as reviewed one by one or from a checklist – a light comes back only when something changes again.
 
-The plugin interface is in English, and a Polish translation is included (it is used automatically on sites and user profiles set to Polish). It is written for site owners who are not security specialists.
+The plugin interface is in English and can be translated on translate.wordpress.org, where a Polish translation is on its way. It is written for site owners who are not security specialists.
 
 = What it checks (no other plugins needed) =
 
@@ -133,7 +133,7 @@ Some checks read a limited number of records (for example the newest 5,000 posts
 
 = Which languages does the plugin support? =
 
-The interface is in English, and a Polish translation is included in the plugin. Translations into other languages can be added on translate.wordpress.org; a translation from there takes priority over the included one.
+The interface is in English. Translations, Polish included, are made on translate.wordpress.org, and WordPress installs them automatically for sites and user profiles set to that language.
 
 = I installed the plugin from a zip file before (folder `kontrolki-bezpieczenstwa`). =
 
@@ -144,6 +144,12 @@ Deactivate the old copy, activate this one, then delete the old copy on the Plug
 That is the previous name of this plugin. Settings and the reviewed history are copied automatically. Deactivate the old version, activate this one, then delete the old version.
 
 == Changelog ==
+
+= 1.8.1 =
+* The SQL code of database triggers, jobs and routines is shown, copied and e-mailed with text in quotes and other values that look like passwords or keys hidden. Values saved by earlier versions are hidden too; the fingerprints stay the same, so reviewed items stay reviewed.
+* Translations now come from translate.wordpress.org and are no longer bundled with the plugin.
+* Notices about a second copy of the plugin, its previous version and WordPress Multisite appear only on the Plugins screen (the one about the previous version also on the plugin page).
+* The dashboard widget uses the default position. You can move it, and WordPress remembers where.
 
 = 1.8.0 =
 * A failed or outdated check no longer looks like "all calm": the plugin keeps the last good results for that part, shows the problem at the top, and the monitor answers `KONTROLKI-ALARM`. The monitor also alarms when the site is not on HTTPS or the Wordfence firewall is off.
