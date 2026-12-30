@@ -1,6 +1,6 @@
 # Strona Dobra – Kontrolki bezpieczeństwa
 
-Darmowa wtyczka do WordPressa, która pokazuje na kokpicie **czerwone i żółte lampki**, gdy na stronie dzieje się coś ważnego dla bezpieczeństwa. Po polsku i prostym językiem – dla osób, które prowadzą stronę, ale nie są specjalistami od bezpieczeństwa.
+Darmowa wtyczka do WordPressa, która pokazuje na kokpicie **czerwone i żółte lampki**, gdy na stronie dzieje się coś ważnego dla bezpieczeństwa. Prostym językiem – dla osób, które prowadzą stronę, ale nie są specjalistami od bezpieczeństwa.
 
 ## Po co?
 
@@ -110,7 +110,7 @@ Nie zastępują zapory (np. Wordfence), aktualizacji ani kopii zapasowych. Dzia�
 
 **Wymagania:** WordPress 6.5 lub nowszy, PHP 7.4 lub nowszy.
 
-**Język:** wtyczka jest napisana po angielsku, a polskie tłumaczenie jest w paczce (folder `languages`). Gdy strona jest ustawiona na język polski, wszystko – strona wtyczki, widżet i e-maile – jest po polsku.
+**Język:** wtyczka jest napisana po angielsku. Tłumaczenia, także polskie, powstają w [translate.wordpress.org](https://translate.wordpress.org/), a WordPress sam je instaluje. Gdy strona jest ustawiona na język polski, strona wtyczki, widżet i e-maile są wtedy po polsku.
 
 ## Najczęstsze pytania
 

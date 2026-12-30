@@ -8,7 +8,7 @@ Kod jest otwarty. Możesz go przeglądać, używać i zmieniać na zasadach lice
 
 | Projekt | Co to jest | Stan |
 |---|---|---|
-| [**Kontrolki bezpieczeństwa**](strona-dobra-kontrolki-bezpieczenstwa) | Wtyczka do WordPressa, która zapala na kokpicie czerwone i żółte lampki, gdy na stronie zmieni się coś ważnego dla bezpieczeństwa | Wersja 1.8.0 ([pobierz](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.0/strona-dobra-kontrolki-bezpieczenstwa-1.8.0.zip)), zgłoszona do katalogu wtyczek WordPress.org |
+| [**Kontrolki bezpieczeństwa**](strona-dobra-kontrolki-bezpieczenstwa) | Wtyczka do WordPressa, która zapala na kokpicie czerwone i żółte lampki, gdy na stronie zmieni się coś ważnego dla bezpieczeństwa | Wersja 1.8.1 ([pobierz](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.1/strona-dobra-kontrolki-bezpieczenstwa-1.8.1.zip)), w recenzji w katalogu wtyczek WordPress.org |
 
 Każda aplikacja ma w tym repozytorium własny folder i własny opis.
 
@@ -37,11 +37,13 @@ Każda lampka ma opis prostym językiem: co się stało, kiedy, kogo dotyczy i c
 
 Jeśli na stronie są **WP Activity Log** albo **Wordfence**, Kontrolki pokazują też logowania z nowych adresów, zmiany ról, wtyczek i motywów oraz problemy znalezione przez skaner. Organizacje zarejestrowane w [moje.cert.pl](https://moje.cert.pl/) mogą też zobaczyć wyniki skanów CERT Polska. To połączenie jest domyślnie wyłączone.
 
-Wtyczka jest po angielsku i ma polskie tłumaczenie. Wymaga WordPressa 6.5 lub nowszego i PHP 7.4 lub nowszego.
+Wtyczka jest po angielsku, a polskie tłumaczenie jest w osobnej paczce (niżej). Wymaga WordPressa 6.5 lub nowszego i PHP 7.4 lub nowszego.
 
-[![Pobierz wersję 1.8.0](https://img.shields.io/badge/Pobierz-wersja_1.8.0-2ea44f?style=for-the-badge)](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.0/strona-dobra-kontrolki-bezpieczenstwa-1.8.0.zip)
+[![Pobierz wersję 1.8.1](https://img.shields.io/badge/Pobierz-wersja_1.8.1-2ea44f?style=for-the-badge)](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.1/strona-dobra-kontrolki-bezpieczenstwa-1.8.1.zip)
 
-Plik zip wgrywa się w WordPressie: Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer. Opis wydania i sumę kontrolną znajdziesz na [stronie wydania](https://github.com/jaro46/Strona-Dobra-Official/releases/tag/kontrolki-bezpieczenstwa-v1.8.0).
+Plik zip wgrywa się w WordPressie: Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer. Opis wydania i sumy kontrolne znajdziesz na [stronie wydania](https://github.com/jaro46/Strona-Dobra-Official/releases/tag/kontrolki-bezpieczenstwa-v1.8.1).
+
+**Polskie tłumaczenie:** pobierz [kontrolki-tlumaczenie-pl-1.8.1.zip](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.1/kontrolki-tlumaczenie-pl-1.8.1.zip) i rozpakuj go na serwerze do folderu `wp-content/languages/plugins/`. Gdy wtyczka trafi do katalogu WordPress.org, WordPress będzie instalował tłumaczenie sam. Plik źródłowy tłumaczenia jest w folderze [`translations`](translations).
 
 Kod i pełny opis są w folderze [`strona-dobra-kontrolki-bezpieczenstwa`](strona-dobra-kontrolki-bezpieczenstwa).
 
@@ -68,6 +70,6 @@ W skrócie: możesz używać kodu za darmo, zmieniać go i udostępniać dalej. 
 
 ## In English
 
-Free, open-source apps and WordPress plugins made by the [Strona Dobra](https://stronadobra.pl) team. The first project is **Kontrolki bezpieczeństwa** ("security indicators"). It is a plain-language security dashboard for WordPress. It shows red and yellow warning lights for the quiet changes an attacker leaves behind, such as hidden administrator accounts, new application passwords and auto-loaded files. The plugin is in English with a Polish translation included. Licensed under GPL-2.0-or-later. [Download version 1.8.0](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.0/strona-dobra-kontrolki-bezpieczenstwa-1.8.0.zip) (see the [release page](https://github.com/jaro46/Strona-Dobra-Official/releases/tag/kontrolki-bezpieczenstwa-v1.8.0) for the checksum).
+Free, open-source apps and WordPress plugins made by the [Strona Dobra](https://stronadobra.pl) team. The first project is **Kontrolki bezpieczeństwa** ("security indicators"). It is a plain-language security dashboard for WordPress. It shows red and yellow warning lights for the quiet changes an attacker leaves behind, such as hidden administrator accounts, new application passwords and auto-loaded files. The plugin is in English with a Polish translation included. Licensed under GPL-2.0-or-later. [Download version 1.8.1](https://github.com/jaro46/Strona-Dobra-Official/releases/download/kontrolki-bezpieczenstwa-v1.8.1/strona-dobra-kontrolki-bezpieczenstwa-1.8.1.zip) (see the [release page](https://github.com/jaro46/Strona-Dobra-Official/releases/tag/kontrolki-bezpieczenstwa-v1.8.1) for the checksums). A Polish translation pack is attached to the same release.
 
 Please report security vulnerabilities privately via **Security → Report a vulnerability**, not in public issues.
